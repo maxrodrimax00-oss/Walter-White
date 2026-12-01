@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arquitectura de la Masculinidad | ENES Juriquilla, UNAM</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fuentes técnicas con fallback local para uso 100% offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       VARIABLES DE DISEÑO Y DOBLE TEMA TÉRMICO (94°C SOBRECARGA vs 38°C ÓPTIMO)
+       ========================================================================== */
+    :root {
+      --bg-base: #040b16;
+      --bg-radial: #081f2e;
+      --accent-primary: #00e5ff;
+      --accent-secondary: #00ffa3;
+      --accent-glow: rgba(0, 229, 255, 0.36);
+      --accent-glow-strong: rgba(0, 229, 255, 0.65);
+      --glass-bg: rgba(7, 16, 30, 0.8);
+      --glass-border: rgba(0, 229, 255, 0.32);
+      --grid-line: rgba(0, 229, 255, 0.045);
+      --orb-1: rgba(0, 229, 255, 0.14);
+      --orb-2: rgba(0, 255, 163, 0.12);
+      --fan-speed: 3.6s;
+      --font-display: 'Orbitron', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* Estado inicial por defecto: MODO SOBRECARGA (94°C) */
+    body.mode-overload {
+      --bg-base: #120408;
+      --bg-radial: #2a0812;
+      --accent-primary: #ff2e4c;
+      --accent-secondary: #ff7b00;
+      --accent-glow: rgba(255, 46, 76, 0.42);
+      --accent-glow-strong: rgba(255, 123, 0, 0.72);
+      --glass-bg: rgba(24, 7, 13, 0.82);
+      --glass-border: rgba(255, 46, 76, 0.38);
+      --grid-line: rgba(255, 46, 76, 0.055);
+      --orb-1: rgba(255, 46, 76, 0.18);
+      --orb-2: rgba(255, 123, 0, 0.14);
+      --fan-speed: 0.65s;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      color: #f1f5f9;
+      background: radial-gradient(circle at 22% 14%, var(--bg-radial) 0%, var(--bg-base) 68%, #040409 100%);
+      overflow-x: hidden;
+      transition: background 0.45s ease;
+    }
+
+    /* Fondo de circuito técnico */
+    .tech-grid-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 38px 38px;
+      transition: background-image 0.45s ease;
+    }
+
+    .ambient-orb-1 {
+      position: fixed;
+      top: -130px;
+      left: -120px;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--orb-1) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      transition: background 0.45s ease;
+    }
+
+    .ambient-orb-2 {
+      position: fixed;
+      bottom: -150px;
+      right: -120px;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--orb-2) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      transition: background 0.45s ease;
+    }
+
+    /* Escenario principal enmarcado en neón reactivo al modo térmico */
+    .neon-stage {
+      position: relative;
+      z-index: 1;
+      width: calc(100% - 22px);
+      max-width: 1480px;
+      min-height: calc(100vh - 22px);
+      margin: 11px auto;
+      border-radius: 20px;
+      border: 2px solid var(--accent-primary);
+      background: rgba(8, 10, 20, 0.62);
+      backdrop-filter: blur(12px);
+      box-shadow:
+        0 0 26px var(--accent-glow),
+        inset 0 0 28px rgba(0, 0, 0, 0.45),
+        0 20px 60px rgba(0, 0, 0, 0.72);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 20px;
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    /* Marco neón en "L" para la columna izquierda de la vista de detalle */
+    .detail-l-frame {
+      border-left: 3px solid var(--accent-primary);
+      border-top: 2px solid var(--accent-primary);
+      border-bottom: 2px solid var(--accent-primary);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      background: var(--glass-bg);
+      box-shadow:
+        -6px 0 24px var(--accent-glow),
+        inset 6px 0 20px rgba(255, 255, 255, 0.03);
+      transition: border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+    }
+
+    .font-display { font-family: var(--font-display); letter-spacing: 0.03em; }
+    .title-glow { text-shadow: 0 0 20px var(--accent-glow-strong), 0 2px 10px rgba(0, 0, 0, 0.75); }
+
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.35s ease, background 0.35s ease;
+    }
+
+    .view-hidden { display: none !important; }
+
+    .fade-in-up {
+      animation: fadeInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px) scale(0.994); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ==========================================================================
+       INTERRUPTOR TÉRMICO SEGMENTADO (VISIBLE EN AMBAS VISTAS)
+       ========================================================================== */
+    .thermal-segmented {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: 9999px;
+      background: rgba(5, 8, 18, 0.9);
+      border: 1.5px solid var(--glass-border);
+      box-shadow: 0 0 16px rgba(0, 0, 0, 0.5);
+      gap: 4px;
+    }
+    .thermal-seg-btn {
+      border: none;
+      border-radius: 9999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: var(--font-display);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      color: #94a3b8;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .thermal-seg-btn:hover { color: #ffffff; }
+    .thermal-seg-btn.active-overload {
+      background: linear-gradient(135deg, #ff2e4c 0%, #ff7b00 100%);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(255, 46, 76, 0.65);
+    }
+    .thermal-seg-btn.active-reconfigured {
+      background: linear-gradient(135deg, #00c4ff 0%, #00e699 100%);
+      color: #03111c;
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.6);
+    }
+
+    /* Barra de temperatura / estrés */
+    .temp-bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .temp-bar-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
+    }
+    body.mode-overload .temp-bar-fill {
+      background: linear-gradient(90deg, #ff7b00 0%, #ff2e4c 100%);
+      box-shadow: 0 0 14px rgba(255, 46, 76, 0.8);
+      animation: barPulse 1.3s ease-in-out infinite;
+    }
+    body:not(.mode-overload) .temp-bar-fill {
+      background: linear-gradient(90deg, #00e5ff 0%, #00ffa3 100%);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.65);
+    }
+    @keyframes barPulse {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.3); }
+    }
+
+    /* ==========================================================================
+       INTERACTIVIDAD DEL SVG PANORÁMICO DE LA PC
+       ========================================================================== */
+    #pc-svg.has-hover .pc-part { opacity: 0.52; }
+    #pc-svg.has-hover .pc-part.is-hovered {
+      opacity: 1;
+      filter: drop-shadow(0 0 10px var(--accent-primary)) drop-shadow(0 0 20px var(--accent-glow));
+    }
+    .pc-part {
+      cursor: pointer;
+      transition: opacity 0.2s ease, filter 0.2s ease;
+      outline: none;
+    }
+    .pc-part .hover-outline {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .pc-part.is-hovered .hover-outline,
+    .pc-part:focus-visible .hover-outline { opacity: 1; }
+
+    /* Animaciones de ventiladores y pulsos térmicos */
+    @keyframes spinBlade {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .fan-rotor {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinBlade var(--fan-speed) linear infinite;
+    }
+
+    @keyframes pulseThermal {
+      0%, 100% { opacity: 0.18; }
+      50% { opacity: 0.68; }
+    }
+    .thermal-pulse {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    body.mode-overload .thermal-pulse {
+      animation: pulseThermal 1.15s ease-in-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.92); opacity: 0.9; }
+      75% { transform: scale(1.65); opacity: 0; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .hotspot-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 2.1s infinite ease-out;
+    }
+
+    /* Tooltip técnico flotante */
+    #pc-tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0;
+      transform: translate(-50%, -115%);
+      transition: opacity 0.15s ease;
+      background: rgba(6, 9, 20, 0.96);
+      border: 1.5px solid var(--accent-primary);
+      box-shadow: 0 0 20px var(--accent-glow);
+      border-radius: 12px;
+      padding: 9px 13px;
+      max-width: 300px;
+      text-align: left;
+      line-height: 1.35;
+    }
+    #pc-tooltip.visible { opacity: 1; }
+
+    /* Botones de navegación y píldoras */
+    .nav-arrow-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-primary);
+      background: rgba(8, 12, 26, 0.88);
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 0 14px var(--accent-glow);
+      flex-shrink: 0;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--accent-glow);
+      color: #ffffff;
+      transform: scale(1.07);
+    }
+
+    .pill-btn {
+      border: 1px solid var(--glass-border);
+      background: rgba(10, 14, 28, 0.85);
+      color: #cbd5e1;
+      border-radius: 9999px;
+      padding: 5px 12px;
+      font-size: 0.77rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-btn:hover {
+      border-color: var(--accent-primary);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .pill-btn.visited {
+      border-color: rgba(16, 185, 129, 0.65);
+      color: #a7f3d0;
+    }
+
+    /* Botón circular de escudo */
+    .shield-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-primary);
+      background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 18px var(--accent-glow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      flex-shrink: 0;
+    }
+    body.mode-overload .shield-btn {
+      background: linear-gradient(135deg, #ff2e4c 0%, #c2410c 100%);
+    }
+    .shield-btn:hover { transform: scale(1.08); }
+
+    /* Botones discretos de carga de imágenes en hover */
+    .visual-card { position: relative; overflow: hidden; }
+    .upload-overlay {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      gap: 6px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 10;
+    }
+    .visual-card:hover .upload-overlay,
+    .visual-card:focus-within .upload-overlay { opacity: 1; }
+    .upload-mini-btn {
+      background: rgba(6, 9, 20, 0.92);
+      border: 1px solid var(--accent-primary);
+      color: #f8fafc;
+      font-size: 0.71rem;
+      padding: 4px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .upload-mini-btn:hover { background: var(--accent-glow); }
+
+    /* Toast */
+    #toast-msg {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      background: rgba(7, 10, 22, 0.96);
+      border: 1.5px solid var(--accent-primary);
+      color: #f8fafc;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      font-size: 0.84rem;
+      box-shadow: 0 0 20px var(--accent-glow);
+      transition: all 0.25s ease;
+    }
+    #toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(5, 7, 18, 0.6); }
+    ::-webkit-scrollbar-thumb { background: var(--accent-glow); border-radius: 99px; }
+  </style>
+</head>
+<body class="mode-overload">
+  <div class="tech-grid-bg"></div>
+  <div class="ambient-orb-1"></div>
+  <div class="ambient-orb-2"></div>
+
+  <!-- Tooltip flotante técnico -->
+  <div id="pc-tooltip" role="tooltip">
+    <div id="tooltip-code" class="text-[10px] font-display uppercase tracking-widest text-slate-300"></div>
+    <div id="tooltip-name" class="text-sm font-bold text-white mt-0.5"></div>
+    <div id="tooltip-sub" class="text-[11px] text-slate-300 mt-0.5"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-msg" role="status" aria-live="polite"></div>
+
+  <!-- Escenario principal -->
+  <main id="main-stage" class="neon-stage">
+    <!-- ========================================================================
+         VISTA 1: PANTALLA PRINCIPAL (PC INTERACTIVA ULTRA-REALISTA)
+         ======================================================================== -->
+    <section id="vista-pc" class="flex flex-col justify-between flex-1 gap-2 fade-in-up">
+      <!-- Encabezado -->
+      <header class="flex flex-col items-center text-center gap-1.5">
+        <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-white/5 border border-white/15 text-slate-200 text-[11px] font-medium">
+          <span id="header-status-dot" class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+          <span>Simulador interactivo de hardware y masculinidades antipatriarcales · ENES Juriquilla, UNAM</span>
+        </div>
+
+        <h1 class="font-display text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-white title-glow leading-tight uppercase">
+          Arquitectura de la Masculinidad
+        </h1>
+
+        <!-- Interruptor Térmico Segmentado + Progreso -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-0.5">
+          <div class="thermal-segmented" role="group" aria-label="Interruptor de modo térmico">
+            <button type="button" class="thermal-seg-btn btn-set-overload active-overload" title="Ver diagnóstico del problema (Tecla T)">
+              🔥 Sobrecarga 94°C <span class="hidden sm:inline opacity-90">(Problema)</span>
+            </button>
+            <button type="button" class="thermal-seg-btn btn-set-reconfigured" title="Ver parche antipatriarcal (Tecla T)">
+              ❄️ Reconfigurado 38°C <span class="hidden sm:inline opacity-90">(Solución)</span>
+            </button>
+          </div>
+
+          <div class="glass-card px-3.5 py-1.5 flex items-center gap-2 text-xs sm:text-[13px]">
+            <span class="text-slate-400">Progreso:</span>
+            <span id="progress-counter" class="font-display font-bold text-white">0 / 7 piezas exploradas</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Zona central: Flecha Izq + SVG Panorámico 1100x660 + Flecha Der -->
+      <div class="flex items-center justify-center gap-2 sm:gap-4 my-auto">
+        <button id="home-prev-btn" class="nav-arrow-btn hidden sm:flex" title="Abrir Pieza 07 (Enfriamiento AIO)" aria-label="Pieza anterior">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+
+        <div class="relative w-full max-w-[920px] mx-auto">
+          <svg id="pc-svg" viewBox="0 0 1100 660" class="w-full h-auto max-h-[63vh] drop-shadow-[0_22px_45px_rgba(0,0,0,0.88)] select-none" aria-label="Computadora de escritorio interactiva con 7 piezas clicables">
+            <defs>
+              <!-- Gradientes metálicos y de aluminio cepillado -->
+              <linearGradient id="chassisMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#222938" />
+                <stop offset="35%" stop-color="#121622" />
+                <stop offset="75%" stop-color="#0a0d16" />
+                <stop offset="100%" stop-color="#19202e" />
+              </linearGradient>
+              <linearGradient id="brushedAlum" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#475569" />
+                <stop offset="25%" stop-color="#1e293b" />
+                <stop offset="50%" stop-color="#334155" />
+                <stop offset="75%" stop-color="#0f172a" />
+                <stop offset="100%" stop-color="#475569" />
+              </linearGradient>
+              <linearGradient id="brushedHoriz" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#334155" />
+                <stop offset="20%" stop-color="#64748b" />
+                <stop offset="50%" stop-color="#1e293b" />
+                <stop offset="80%" stop-color="#475569" />
+                <stop offset="100%" stop-color="#1e293b" />
+              </linearGradient>
+              <linearGradient id="pcbMatte" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#111622" />
+                <stop offset="50%" stop-color="#0b0f18" />
+                <stop offset="100%" stop-color="#070a11" />
+              </linearGradient>
+              <linearGradient id="nickelIHS" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#cbd5e1" />
+                <stop offset="35%" stop-color="#94a3b8" />
+                <stop offset="65%" stop-color="#e2e8f0" />
+                <stop offset="100%" stop-color="#64748b" />
+              </linearGradient>
+              <linearGradient id="copperPipe" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#f59e0b" />
+                <stop offset="45%" stop-color="#b45309" />
+                <stop offset="100%" stop-color="#78350f" />
+              </linearGradient>
+              <!-- Gradiente RGB dinámico (actualizado por JS según modo 94°C / 38°C) -->
+              <linearGradient id="rgbDynamicV" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop id="rgbV-1" offset="0%" stop-color="#ff2e4c" />
+                <stop id="rgbV-2" offset="50%" stop-color="#ff7b00" />
+                <stop id="rgbV-3" offset="100%" stop-color="#ff2e4c" />
+              </linearGradient>
+              <linearGradient id="rgbDynamicH" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop id="rgbH-1" offset="0%" stop-color="#ff2e4c" />
+                <stop id="rgbH-2" offset="50%" stop-color="#ff7b00" />
+                <stop id="rgbH-3" offset="100%" stop-color="#ff2e4c" />
+              </linearGradient>
+              <linearGradient id="psuMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1f2937" />
+                <stop offset="100%" stop-color="#090d16" />
+              </linearGradient>
+              <linearGradient id="glassReflect" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.08)" />
+                <stop offset="28%" stop-color="rgba(255,255,255,0.015)" />
+                <stop offset="100%" stop-color="rgba(255,255,255,0.0)" />
+              </linearGradient>
+              <radialGradient id="fanGlow" cx="50%" cy="50%" r="50%">
+                <stop id="fanGlow-1" offset="0%" stop-color="#ff2e4c" stop-opacity="0.45" />
+                <stop id="fanGlow-2" offset="70%" stop-color="#ff7b00" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#020617" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="thermalGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ff2e4c" stop-opacity="0.88" />
+                <stop offset="60%" stop-color="#ff7b00" stop-opacity="0.38" />
+                <stop offset="100%" stop-color="#ff2e4c" stop-opacity="0" />
+              </radialGradient>
+
+              <pattern id="hexMesh" width="12" height="10.4" patternUnits="userSpaceOnUse">
+                <polygon points="6,0 12,3 12,8 6,10.4 0,8 0,3" fill="none" stroke="#1e293b" stroke-width="1" />
+              </pattern>
+              <pattern id="alumFins" width="5" height="20" patternUnits="userSpaceOnUse">
+                <line x1="2" y1="0" x2="2" y2="20" stroke="#64748b" stroke-width="1.3" stroke-opacity="0.7" />
+              </pattern>
+
+              <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- PIEZA 01: GABINETE / CHASIS ATX -->
+            <g class="pc-part" data-id="0" tabindex="0" role="button" aria-label="Pieza 01: Gabinete / Chasis ATX">
+              <rect x="118" y="622" width="76" height="22" rx="5" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+              <rect x="128" y="638" width="56" height="6" rx="2" fill="#475569" />
+              <rect x="906" y="622" width="76" height="22" rx="5" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+              <rect x="916" y="638" width="56" height="6" rx="2" fill="#475569" />
+
+              <path d="M840 16 H970 L982 28 H828 Z" fill="#1e293b" stroke="#475569" stroke-width="1.2" />
+              <circle id="power-led" cx="858" cy="22" r="3.2" fill="#ff2e4c" />
+              <rect x="874" y="19.5" width="14" height="4.5" rx="1" fill="#0284c7" />
+              <rect x="894" y="19.5" width="14" height="4.5" rx="1" fill="#0284c7" />
+              <rect x="914" y="20" width="9" height="3.5" rx="1.5" fill="#94a3b8" />
+
+              <rect x="86" y="28" width="928" height="596" rx="16" fill="url(#chassisMetal)" stroke="#334155" stroke-width="3" />
+              <rect x="116" y="54" width="868" height="544" rx="10" fill="#060912" stroke="#1e293b" stroke-width="2" />
+              <rect x="928" y="68" width="46" height="420" rx="4" fill="url(#hexMesh)" stroke="#1e293b" />
+
+              <g fill="#0f172a" stroke="#334155" stroke-width="1">
+                <rect x="92" y="340" width="22" height="10" rx="2" /><rect x="92" y="358" width="22" height="10" rx="2" />
+                <rect x="92" y="376" width="22" height="10" rx="2" /><rect x="92" y="394" width="22" height="10" rx="2" />
+                <rect x="92" y="412" width="22" height="10" rx="2" /><rect x="92" y="430" width="22" height="10" rx="2" />
+              </g>
+
+              <g fill="#0b0f19" stroke="#334155" stroke-width="1.5">
+                <rect x="752" y="196" width="26" height="62" rx="6" />
+                <rect x="752" y="288" width="26" height="62" rx="6" />
+                <rect x="752" y="380" width="26" height="58" rx="6" />
+              </g>
+
+              <path d="M116 490 H984 V598 H116 Z" fill="#0d1220" stroke="#263147" stroke-width="1.8" />
+              <line id="shroud-led" x1="116" y1="494" x2="984" y2="494" stroke="#ff2e4c" stroke-opacity="0.4" stroke-width="1.8" />
+              <rect x="540" y="504" width="380" height="14" rx="3" fill="url(#hexMesh)" />
+
+              <g fill="#475569" stroke="#0f172a" stroke-width="1">
+                <circle cx="102" cy="44" r="4.5" /><circle cx="998" cy="44" r="4.5" />
+                <circle cx="102" cy="608" r="4.5" /><circle cx="998" cy="608" r="4.5" />
+              </g>
+
+              <rect class="hover-outline" x="86" y="28" width="928" height="596" rx="16" fill="none" stroke="var(--accent-primary)" stroke-width="3.5" filter="url(#neonGlow)" />
+            </g>
+
+            <!-- PIEZA 02: TARJETA MADRE / MOTHERBOARD ATX -->
+            <g class="pc-part" data-id="1" tabindex="0" role="button" aria-label="Pieza 02: Tarjeta Madre (Motherboard ATX)">
+              <rect x="208" y="138" width="526" height="346" rx="6" fill="url(#pcbMatte)" stroke="#2d3748" stroke-width="2" />
+
+              <g stroke="#3b4c6b" stroke-width="1.2" fill="none" opacity="0.7">
+                <path d="M250 180 H320 L345 205 H420" /><path d="M250 187 H314 L340 213 H420" />
+                <path d="M515 215 H550 L570 235 V320" /><path d="M295 360 H390 L412 382 H580" />
+                <path d="M620 420 H690 L708 402 V330" />
+              </g>
+              <g stroke="#b45309" stroke-width="1" fill="none" opacity="0.5">
+                <path d="M270 300 H340 L358 318 H465" /><path d="M590 175 H675 L692 192 V265" />
+              </g>
+
+              <!-- VRM Izquierdo y Superior -->
+              <rect x="218" y="156" width="56" height="148" rx="4" fill="url(#brushedAlum)" stroke="#475569" stroke-width="1.5" />
+              <rect x="224" y="168" width="4" height="124" rx="2" fill="url(#rgbDynamicV)" filter="url(#neonGlow)" />
+              <text x="252" y="246" fill="#94a3b8" font-size="9" font-family="Orbitron, sans-serif" transform="rotate(-90 252 246)" letter-spacing="1.5">ENES-Z890 VRM</text>
+
+              <rect x="292" y="146" width="196" height="32" rx="4" fill="url(#brushedHoriz)" stroke="#475569" stroke-width="1.4" />
+              <line x1="302" y1="156" x2="478" y2="156" stroke="#0f172a" stroke-width="2" />
+              <line x1="302" y1="164" x2="478" y2="164" stroke="#0f172a" stroke-width="2" />
+
+              <!-- Capacitores -->
+              <g fill="#94a3b8" stroke="#334155" stroke-width="1">
+                <circle cx="284" cy="196" r="5" /><circle cx="284" cy="212" r="5" />
+                <circle cx="284" cy="228" r="5" /><circle cx="284" cy="244" r="5" />
+                <circle cx="284" cy="260" r="5" /><circle cx="284" cy="276" r="5" />
+                <circle cx="310" cy="186" r="4.5" /><circle cx="326" cy="186" r="4.5" />
+                <circle cx="342" cy="186" r="4.5" /><circle cx="358" cy="186" r="4.5" />
+              </g>
+
+              <!-- M.2 NVMe -->
+              <rect x="294" y="314" width="174" height="24" rx="3" fill="url(#brushedHoriz)" stroke="#64748b" stroke-width="1.2" />
+              <text x="381" y="329" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-family="Orbitron, sans-serif">M.2 NVMe PCIe 5.0</text>
+
+              <!-- Batería CMOS CR2032 -->
+              <circle cx="272" cy="434" r="14" fill="#cbd5e1" stroke="#475569" stroke-width="2" />
+              <circle cx="272" cy="434" r="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" />
+              <text x="272" y="437" text-anchor="middle" fill="#334155" font-size="6.5" font-weight="700">CR2032</text>
+
+              <!-- Ranuras PCIe reforzadas -->
+              <rect x="294" y="346" width="210" height="11" rx="2" fill="#0f172a" stroke="#94a3b8" stroke-width="1.8" />
+              <rect x="294" y="424" width="160" height="9" rx="2" fill="#0f172a" stroke="#64748b" stroke-width="1.4" />
+
+              <!-- Chipset -->
+              <rect x="594" y="396" width="122" height="74" rx="5" fill="url(#brushedAlum)" stroke="#475569" stroke-width="1.6" />
+              <text x="655" y="460" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="Orbitron, sans-serif">CHIPSET Z890</text>
+
+              <!-- ATX 24 pines -->
+              <rect x="712" y="216" width="18" height="72" rx="2" fill="#1e293b" stroke="#64748b" />
+              <path d="M730 226 H764 M730 236 H764 M730 246 H764 M730 256 H764 M730 266 H764 M730 276 H764" stroke="#0f172a" stroke-width="4" />
+              <rect x="743" y="220" width="6" height="62" rx="1.5" fill="#334155" stroke="#64748b" stroke-width="0.8" />
+
+              <rect class="hover-outline" x="208" y="138" width="526" height="346" rx="6" fill="none" stroke="var(--accent-primary)" stroke-width="3.5" filter="url(#neonGlow)" />
+            </g>
+
+            <!-- PIEZA 03: FUENTE DE PODER / PSU -->
+            <g class="pc-part" data-id="2" tabindex="0" role="button" aria-label="Pieza 03: Fuente de Poder (PSU)">
+              <ellipse class="thermal-pulse" cx="275" cy="548" rx="150" ry="52" fill="url(#thermalGlow)" />
+              <rect x="136" y="506" width="276" height="82" rx="7" fill="url(#psuMetal)" stroke="#475569" stroke-width="2" />
+              <g stroke="#334155" stroke-width="2.2">
+                <line x1="152" y1="520" x2="152" y2="574" /><line x1="160" y1="520" x2="160" y2="574" />
+                <line x1="168" y1="520" x2="168" y2="574" /><line x1="176" y1="520" x2="176" y2="574" />
+              </g>
+              <rect x="200" y="518" width="196" height="58" rx="5" fill="#0b1120" stroke="#f59e0b" stroke-opacity="0.6" stroke-width="1.3" />
+              <text x="212" y="541" fill="#fbbf24" font-size="14" font-weight="800" font-family="Orbitron, sans-serif">850W · 80+ GOLD</text>
+              <text x="212" y="559" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif" letter-spacing="0.8">HIGH EFFICIENCY · MODULAR</text>
+              <path d="M412 532 H462 C482 532 486 552 508 552" fill="none" stroke="#1e293b" stroke-width="6" />
+              <path d="M412 548 H468 C488 548 492 566 516 566" fill="none" stroke="#0f172a" stroke-width="6" />
+
+              <rect class="hover-outline" x="136" y="506" width="276" height="82" rx="7" fill="none" stroke="var(--accent-primary)" stroke-width="3.5" filter="url(#neonGlow)" />
+            </g>
+
+            <!-- PIEZA 04: PROCESADOR / CPU Y SOCKET LGA -->
+            <g class="pc-part" data-id="3" tabindex="0" role="button" aria-label="Pieza 04: Procesador (CPU)">
+              <circle class="thermal-pulse" cx="408" cy="242" r="76" fill="url(#thermalGlow)" />
+              <rect x="352" y="192" width="112" height="102" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+              <rect x="364" y="204" width="88" height="78" rx="4" fill="#0d3b3e" stroke="#14b8a6" stroke-width="1.2" />
+              <rect x="376" y="214" width="64" height="58" rx="5" fill="url(#nickelIHS)" stroke="#475569" stroke-width="1.5" />
+              <text x="408" y="238" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="800" font-family="Orbitron, sans-serif">CORE i9</text>
+              <text x="408" y="250" text-anchor="middle" fill="#1e293b" font-size="7" font-weight="700" font-family="monospace">LGA-1851</text>
+              <text id="cpu-svg-mode" x="408" y="261" text-anchor="middle" fill="#b91c1c" font-size="6.5" font-weight="800" font-family="monospace">OC 94°C</text>
+              <polygon points="366,278 373,278 366,271" fill="#fbbf24" />
+              <line x1="468" y1="196" x2="468" y2="288" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round" />
+
+              <rect class="hover-outline" x="350" y="190" width="122" height="106" rx="10" fill="none" stroke="var(--accent-primary)" stroke-width="3.5" filter="url(#neonGlow)" />
+            </g>
+
+            <!-- PIEZA 05: MEMORIA RAM (4 STICKS DDR5 RGB) -->
+            <g class="pc-part" data-id="4" tabindex="0" role="button" aria-label="Pieza 05: Memoria RAM (DDR5)">
+              <rect x="528" y="168" width="114" height="150" rx="6" fill="#090d18" stroke="#334155" stroke-width="1.5" />
+              <g>
+                <rect x="537" y="176" width="18" height="134" rx="2.5" fill="#182032" stroke="#475569" stroke-width="1.2" />
+                <rect x="541" y="182" width="10" height="122" rx="2" fill="url(#rgbDynamicV)" opacity="0.92" />
+                <rect x="539" y="310" width="14" height="4" rx="1" fill="#fbbf24" />
+
+                <rect x="563" y="176" width="18" height="134" rx="2.5" fill="#182032" stroke="#475569" stroke-width="1.2" />
+                <rect x="567" y="182" width="10" height="122" rx="2" fill="url(#rgbDynamicV)" opacity="0.92" />
+                <rect x="565" y="310" width="14" height="4" rx="1" fill="#fbbf24" />
+
+                <rect x="589" y="176" width="18" height="134" rx="2.5" fill="#182032" stroke="#475569" stroke-width="1.2" />
+                <rect x="593" y="182" width="10" height="122" rx="2" fill="url(#rgbDynamicV)" opacity="0.92" />
+                <rect x="591" y="310" width="14" height="4" rx="1" fill="#fbbf24" />
+
+                <rect x="615" y="176" width="18" height="134" rx="2.5" fill="#182032" stroke="#475569" stroke-width="1.2" />
+                <rect x="619" y="182" width="10" height="122" rx="2" fill="url(#rgbDynamicV)" opacity="0.92" />
+                <rect x="617" y="310" width="14" height="4" rx="1" fill="#fbbf24" />
+              </g>
+
+              <rect class="hover-outline" x="526" y="166" width="118" height="154" rx="8" fill="none" stroke="var(--accent-primary)" stroke-width="3.5" filter="url(#neonGlow)" />
+            </g>
+
+            <!-- PIEZA 06: TARJETA GRÁFICA (GPU) + MÓDULO WI-FI 7 -->
+            <g class="pc-part" data-id="5" tabindex="0" role="button" aria-label="Pieza 06: Tarjeta Gráfica GPU y Wi-Fi 7">
+              <rect x="668" y="420" width="10" height="72" rx="2" fill="#334155" stroke="#64748b" />
+              <rect x="218" y="346" width="468" height="78" rx="8" fill="#111827" stroke="#475569" stroke-width="2" />
+              <rect x="220" y="346" width="464" height="10" rx="3" fill="url(#brushedHoriz)" />
+              <rect x="234" y="356" width="436" height="3.5" rx="1.5" fill="url(#rgbDynamicH)" filter="url(#neonGlow)" />
+              <rect x="232" y="366" width="440" height="46" rx="4" fill="url(#alumFins)" stroke="#1e293b" />
+              <path d="M242 384 H662" stroke="url(#copperPipe)" stroke-width="4" stroke-linecap="round" />
+              <path d="M242 396 H662" stroke="url(#copperPipe)" stroke-width="3.5" stroke-linecap="round" />
+              <rect x="256" y="368" width="218" height="42" rx="5" fill="#0b1120" stroke="#334155" stroke-width="1.5" />
+              <text x="272" y="394" fill="#f8fafc" font-size="16" font-weight="900" font-family="Orbitron, sans-serif" letter-spacing="1">GDDR7 VRAM</text>
+
+              <rect x="540" y="370" width="38" height="16" rx="2" fill="#020617" stroke="#64748b" />
+              <path d="M559 386 V446 C559 462 580 468 614 468 H758" fill="none" stroke="#0f172a" stroke-width="12" stroke-linecap="round" />
+
+              <rect x="218" y="434" width="166" height="36" rx="5" fill="#0f172a" stroke="#64748b" stroke-width="1.6" />
+              <rect x="228" y="441" width="66" height="22" rx="3" fill="url(#brushedHoriz)" stroke="#475569" />
+              <text x="304" y="456" fill="#e2e8f0" font-size="10.5" font-weight="800" font-family="Orbitron, sans-serif">WI-FI 7</text>
+              <rect x="208" y="442" width="10" height="6" rx="1" fill="#fbbf24" />
+              <rect x="208" y="454" width="10" height="6" rx="1" fill="#fbbf24" />
+
+              <rect class="hover-outline" x="214" y="343" width="476" height="130" rx="10" fill="none" stroke="var(--accent-primary)" stroke-width="3.5" filter="url(#neonGlow)" />
+            </g>
+
+            <!-- PIEZA 07: ENFRIAMIENTO LÍQUIDO AIO 360mm + VENTILADORES -->
+            <g class="pc-part" data-id="6" tabindex="0" role="button" aria-label="Pieza 07: Sistema de Enfriamiento Líquido AIO">
+              <rect x="242" y="56" width="548" height="34" rx="5" fill="#0f172a" stroke="#334155" stroke-width="1.8" />
+              <rect x="252" y="61" width="528" height="24" rx="2" fill="url(#alumFins)" />
+
+              <g>
+                <rect x="256" y="90" width="162" height="36" rx="5" fill="#0b1120" stroke="#334155" stroke-width="1.5" />
+                <ellipse cx="337" cy="108" rx="68" ry="12" fill="url(#fanGlow)" />
+                <rect x="434" y="90" width="162" height="36" rx="5" fill="#0b1120" stroke="#334155" stroke-width="1.5" />
+                <ellipse cx="515" cy="108" rx="68" ry="12" fill="url(#fanGlow)" />
+                <rect x="612" y="90" width="162" height="36" rx="5" fill="#0b1120" stroke="#334155" stroke-width="1.5" />
+                <ellipse cx="693" cy="108" rx="68" ry="12" fill="url(#fanGlow)" />
+              </g>
+
+              <!-- Ventilador trasero -->
+              <rect x="122" y="148" width="76" height="122" rx="8" fill="#0b1120" stroke="#334155" stroke-width="1.8" />
+              <circle cx="160" cy="209" r="34" fill="url(#fanGlow)" stroke="var(--accent-primary)" stroke-width="1.6" stroke-opacity="0.7" />
+              <g class="fan-rotor" fill="rgba(255,255,255,0.22)" stroke="#e2e8f0" stroke-width="1.1">
+                <path d="M160 209 Q168 182 178 186 Q172 204 160 209 Z" />
+                <path d="M160 209 Q186 202 188 214 Q170 218 160 209 Z" />
+                <path d="M160 209 Q174 232 162 238 Q154 222 160 209 Z" />
+                <path d="M160 209 Q138 228 134 216 Q148 206 160 209 Z" />
+                <path d="M160 209 Q136 196 144 186 Q156 196 160 209 Z" />
+              </g>
+              <circle cx="160" cy="209" r="9" fill="#0f172a" stroke="var(--accent-primary)" stroke-width="1.5" />
+
+              <!-- 3 Ventiladores frontales -->
+              <g>
+                <rect x="826" y="114" width="90" height="106" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1.6" />
+                <circle cx="871" cy="167" r="36" fill="url(#fanGlow)" stroke="var(--accent-primary)" stroke-width="1.5" stroke-opacity="0.7" />
+                <g class="fan-rotor" fill="rgba(255,255,255,0.22)" stroke="#e2e8f0" stroke-width="1.1">
+                  <path d="M871 167 Q881 138 891 144 Q883 162 871 167 Z" /><path d="M871 167 Q898 160 900 172 Q882 176 871 167 Z" />
+                  <path d="M871 167 Q885 192 873 198 Q865 180 871 167 Z" /><path d="M871 167 Q846 186 842 174 Q858 164 871 167 Z" />
+                  <path d="M871 167 Q846 154 854 144 Q866 154 871 167 Z" />
+                </g>
+                <circle cx="871" cy="167" r="9" fill="#0f172a" stroke="var(--accent-primary)" stroke-width="1.5" />
+
+                <rect x="826" y="232" width="90" height="106" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1.6" />
+                <circle cx="871" cy="285" r="36" fill="url(#fanGlow)" stroke="var(--accent-primary)" stroke-width="1.5" stroke-opacity="0.7" />
+                <g class="fan-rotor" fill="rgba(255,255,255,0.22)" stroke="#e2e8f0" stroke-width="1.1">
+                  <path d="M871 285 Q881 256 891 262 Q883 280 871 285 Z" /><path d="M871 285 Q898 278 900 290 Q882 294 871 285 Z" />
+                  <path d="M871 285 Q885 310 873 316 Q865 298 871 285 Z" /><path d="M871 285 Q846 304 842 292 Q858 282 871 285 Z" />
+                  <path d="M871 285 Q846 272 854 262 Q866 272 871 285 Z" />
+                </g>
+                <circle cx="871" cy="285" r="9" fill="#0f172a" stroke="var(--accent-primary)" stroke-width="1.5" />
+
+                <rect x="826" y="350" width="90" height="106" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1.6" />
+                <circle cx="871" cy="403" r="36" fill="url(#fanGlow)" stroke="var(--accent-primary)" stroke-width="1.5" stroke-opacity="0.7" />
+                <g class="fan-rotor" fill="rgba(255,255,255,0.22)" stroke="#e2e8f0" stroke-width="1.1">
+                  <path d="M871 403 Q881 374 891 380 Q883 398 871 403 Z" /><path d="M871 403 Q898 396 900 408 Q882 412 871 403 Z" />
+                  <path d="M871 403 Q885 428 873 434 Q865 416 871 403 Z" /><path d="M871 403 Q846 422 842 410 Q858 400 871 403 Z" />
+                  <path d="M871 403 Q846 390 854 380 Q866 390 871 403 Z" />
+                </g>
+                <circle cx="871" cy="403" r="9" fill="#0f172a" stroke="var(--accent-primary)" stroke-width="1.5" />
+              </g>
+
+              <!-- Mangueras AIO -->
+              <path d="M760 88 C796 140, 772 276, 686 276 C646 276, 514 276, 488 264" fill="none" stroke="#0b0f19" stroke-width="15" stroke-linecap="round" />
+              <path d="M760 88 C796 140, 772 276, 686 276 C646 276, 514 276, 488 264" fill="none" stroke="#334155" stroke-width="4" stroke-dasharray="4 6" stroke-linecap="round" />
+              <path d="M742 88 C774 152, 750 296, 678 296 C634 296, 508 292, 484 278" fill="none" stroke="#0b0f19" stroke-width="15" stroke-linecap="round" />
+              <path d="M742 88 C774 152, 750 296, 678 296 C634 296, 508 292, 484 278" fill="none" stroke="#475569" stroke-width="3.5" stroke-dasharray="4 6" stroke-linecap="round" />
+
+              <!-- Pantalla LCD dinámica del bloque AIO -->
+              <circle id="aio-lcd-ring" cx="482" cy="272" r="28" fill="#070c18" stroke="#ff2e4c" stroke-width="2.6" filter="url(#neonGlow)" />
+              <circle cx="482" cy="272" r="22" fill="#020617" stroke="#1e293b" stroke-width="1.2" />
+              <text id="aio-lcd-temp" x="482" y="276" text-anchor="middle" fill="#ff4d6d" font-size="12.5" font-weight="800" font-family="Orbitron, sans-serif">94°C</text>
+              <text x="482" y="287" text-anchor="middle" fill="#64748b" font-size="6.2" font-family="Orbitron, sans-serif">AIO LCD</text>
+
+              <rect class="hover-outline" x="240" y="54" width="552" height="74" rx="8" fill="none" stroke="var(--accent-primary)" stroke-width="3.5" filter="url(#neonGlow)" />
+            </g>
+
+            <!-- Reflejo de cristal templado -->
+            <polygon points="116,54 495,54 270,598 116,598" fill="url(#glassReflect)" pointer-events="none" />
+
+            <!-- HOTSPOTS NUMERADOS 01 AL 07 -->
+            <g class="pc-part" data-id="0">
+              <circle class="hotspot-ring" cx="154" cy="90" r="15" fill="none" stroke="var(--accent-primary)" stroke-width="2" />
+              <circle cx="154" cy="90" r="14" fill="#050b1f" stroke="var(--accent-primary)" stroke-width="2" />
+              <text x="154" y="94" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800" font-family="Orbitron, sans-serif">01</text>
+            </g>
+            <g class="pc-part" data-id="1">
+              <circle class="hotspot-ring" cx="655" cy="422" r="15" fill="none" stroke="var(--accent-primary)" stroke-width="2" />
+              <circle cx="655" cy="422" r="14" fill="#050b1f" stroke="var(--accent-primary)" stroke-width="2" />
+              <text x="655" y="426" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800" font-family="Orbitron, sans-serif">02</text>
+            </g>
+            <g class="pc-part" data-id="2">
+              <circle class="hotspot-ring" cx="164" cy="548" r="15" fill="none" stroke="var(--accent-primary)" stroke-width="2" />
+              <circle cx="164" cy="548" r="14" fill="#050b1f" stroke="var(--accent-primary)" stroke-width="2" />
+              <text x="164" y="552" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800" font-family="Orbitron, sans-serif">03</text>
+            </g>
+            <g class="pc-part" data-id="3">
+              <circle class="hotspot-ring" cx="452" cy="206" r="15" fill="none" stroke="var(--accent-primary)" stroke-width="2" />
+              <circle cx="452" cy="206" r="14" fill="#050b1f" stroke="var(--accent-primary)" stroke-width="2" />
+              <text x="452" y="210" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800" font-family="Orbitron, sans-serif">04</text>
+            </g>
+            <g class="pc-part" data-id="4">
+              <circle class="hotspot-ring" cx="585" cy="242" r="15" fill="none" stroke="var(--accent-primary)" stroke-width="2" />
+              <circle cx="585" cy="242" r="14" fill="#050b1f" stroke="var(--accent-primary)" stroke-width="2" />
+              <text x="585" y="246" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800" font-family="Orbitron, sans-serif">05</text>
+            </g>
+            <g class="pc-part" data-id="5">
+              <circle class="hotspot-ring" cx="496" cy="388" r="15" fill="none" stroke="var(--accent-primary)" stroke-width="2" />
+              <circle cx="496" cy="388" r="14" fill="#050b1f" stroke="var(--accent-primary)" stroke-width="2" />
+              <text x="496" y="392" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800" font-family="Orbitron, sans-serif">06</text>
+            </g>
+            <g class="pc-part" data-id="6">
+              <circle class="hotspot-ring" cx="515" cy="108" r="15" fill="none" stroke="var(--accent-primary)" stroke-width="2" />
+              <circle cx="515" cy="108" r="14" fill="#050b1f" stroke="var(--accent-primary)" stroke-width="2" />
+              <text x="515" y="112" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800" font-family="Orbitron, sans-serif">07</text>
+            </g>
+          </svg>
+        </div>
+
+        <button id="home-next-btn" class="nav-arrow-btn hidden sm:flex" title="Iniciar recorrido (Pieza 01)" aria-label="Siguiente pieza">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+
+      <!-- Barra inferior con 7 píldoras + atajos + botón escudo -->
+      <footer class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
+        <div id="pill-nav" class="flex flex-wrap items-center gap-1.5"></div>
+
+        <div class="flex items-center gap-3 ml-auto">
+          <span class="text-[11px] text-slate-400 hidden xl:inline">
+            Teclas <kbd class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-white">1–7</kbd> · <kbd class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-white">← →</kbd> · <kbd class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-white">T</kbd>
+          </span>
+          <button class="shield-btn open-modal-trigger" title="Bibliografía (APA), Uso Ético de IA y Diálogo Grupal" aria-label="Abrir respaldo académico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ========================================================================
+         VISTA 2: DETALLE DE PIEZA (DOBLE MODO 94°C / 38°C EN VIVO)
+         ======================================================================== -->
+    <section id="vista-detalle" class="view-hidden flex-1 flex flex-col justify-between gap-3">
+      <!-- Barra superior de la ficha -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/10">
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="btn-back-pc" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer">
+            <span>← Volver a la PC</span>
+            <span class="text-[10px] opacity-75 font-mono hidden sm:inline">(ESC)</span>
+          </button>
+          <span id="detail-code" class="font-display text-xs sm:text-sm font-bold tracking-wider text-slate-200 uppercase"></span>
+        </div>
+
+        <!-- Interruptor Térmico Segmentado en vivo dentro de la ficha -->
+        <div class="thermal-segmented" role="group" aria-label="Alternar modo térmico en esta pieza">
+          <button type="button" class="thermal-seg-btn btn-set-overload active-overload">🔥 94°C Sobrecarga</button>
+          <button type="button" class="thermal-seg-btn btn-set-reconfigured">❄️ 38°C Reconfigurado</button>
+        </div>
+      </div>
+
+      <!-- Grid de 2 columnas (Izquierda: marco neón en "L" + info | Derecha: 2 tarjetas visuales) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 items-stretch">
+        <!-- COLUMNA IZQUIERDA (7 cols) -->
+        <div class="lg:col-span-7 detail-l-frame p-4 sm:p-5 flex flex-col justify-between gap-3">
+          <div class="flex flex-col gap-3">
+            <!-- Badge de estado + barra animada de temperatura -->
+            <div class="flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span id="detail-status-badge" class="font-display text-[11px] sm:text-xs font-extrabold tracking-widest uppercase"></span>
+                <span id="detail-temp-percent" class="font-display text-xs font-bold text-white"></span>
+              </div>
+              <div class="temp-bar-track">
+                <div id="detail-temp-bar" class="temp-bar-fill" style="width: 94%;"></div>
+              </div>
+            </div>
+
+            <!-- Título del subtema (cambia según modo) -->
+            <h2 id="detail-title" class="font-display text-xl sm:text-2xl lg:text-[30px] font-extrabold text-white leading-tight title-glow"></h2>
+
+            <!-- Analogía de Hardware -->
+            <div class="rounded-xl bg-black/35 border border-white/10 p-3.5">
+              <div class="text-[10.5px] font-display uppercase tracking-widest text-slate-400 mb-1">Analogía de Hardware</div>
+              <p id="detail-analogy" class="text-slate-100 text-sm sm:text-[15.5px] leading-relaxed font-medium"></p>
+            </div>
+
+            <!-- 3 Puntos clave súper claros -->
+            <ul id="detail-points" class="space-y-2.5 text-slate-100 text-sm sm:text-[15px] leading-relaxed"></ul>
+
+            <!-- Caso práctico + Respaldo teórico -->
+            <div class="rounded-xl bg-black/40 border border-white/15 p-3.5 space-y-2">
+              <div id="detail-case-label" class="text-[10.5px] font-display uppercase tracking-widest"></div>
+              <p id="detail-case-text" class="text-slate-200 text-sm leading-relaxed"></p>
+              <div class="pt-1 flex flex-wrap items-center gap-2 text-xs text-slate-300">
+                <span class="px-2 py-0.5 rounded bg-white/10 font-semibold text-white shrink-0">Respaldo teórico</span>
+                <span id="detail-theory"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navegación inferior + Escudo -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-white/10">
+            <div class="flex items-center gap-2">
+              <button id="btn-prev-part" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 transition cursor-pointer">
+                <span>← Pieza anterior</span>
+              </button>
+              <button id="btn-next-part" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition cursor-pointer">
+                <span>Siguiente pieza →</span>
+              </button>
+            </div>
+
+            <button class="shield-btn open-modal-trigger" title="Bibliografía (APA), Uso Ético de IA y Diálogo Grupal" aria-label="Abrir respaldo académico">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA (5 cols): 2 TARJETAS APILADAS -->
+        <div class="lg:col-span-5 flex flex-col gap-4 justify-between">
+          <!-- Tarjeta Superior: Hardware Close-Up (cambia según 94°C / 38°C) -->
+          <div class="glass-card visual-card flex-1 flex flex-col justify-between p-3.5 min-h-[225px]">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span id="hw-card-header" class="text-[11px] font-display uppercase tracking-widest"></span>
+              <span id="hw-card-label" class="text-[11px] text-slate-400 shrink-0"></span>
+            </div>
+
+            <div class="upload-overlay">
+              <label class="upload-mini-btn" title="Subir foto propia para este modo">
+                Subir foto propia
+                <input id="upload-hw-input" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button id="reset-hw-btn" class="upload-mini-btn hidden" title="Restaurar SVG">Restaurar</button>
+            </div>
+
+            <div id="hw-visual-container" class="flex-1 flex items-center justify-center rounded-xl bg-black/55 border border-white/10 overflow-hidden p-2"></div>
+          </div>
+
+          <!-- Tarjeta Inferior: Ilustración del Caso (cambia según 94°C / 38°C) -->
+          <div class="glass-card visual-card flex-1 flex flex-col justify-between p-3.5 min-h-[225px]">
+            <div class="flex items-center justify-between mb-1.5">
+              <span id="case-card-header" class="text-[11px] font-display uppercase tracking-widest"></span>
+            </div>
+
+            <div class="upload-overlay">
+              <label class="upload-mini-btn" title="Subir imagen propia para este modo">
+                Subir imagen
+                <input id="upload-case-input" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button id="reset-case-btn" class="upload-mini-btn hidden" title="Restaurar SVG">Restaurar</button>
+            </div>
+
+            <div id="case-visual-container" class="flex-1 flex items-center justify-center rounded-xl bg-black/55 border border-white/10 overflow-hidden p-2"></div>
+            <p id="case-caption" class="text-xs text-slate-300 mt-2 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       MODAL DEL ESCUDO (BIBLIOGRAFÍA APA · USO ÉTICO DE IA · DIÁLOGO GRUPAL)
+       ========================================================================== -->
+  <div id="modal-info" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="glass-card w-full max-w-2xl overflow-hidden shadow-[0_0_45px_rgba(0,0,0,0.85)]">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/15 bg-black/50">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-white/10 border border-white/25 flex items-center justify-center text-white shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
+          </div>
+          <div>
+            <h3 id="modal-title" class="font-display text-lg font-bold text-white">Respaldo Académico y Cierre</h3>
+            <p class="text-xs text-slate-400">Temas Selectos sobre Perspectiva de Género I · ENES Juriquilla, UNAM</p>
+          </div>
+        </div>
+        <button id="close-modal-btn" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white flex items-center justify-center cursor-pointer shrink-0" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="flex border-b border-white/10 bg-black/30 px-6 pt-3 gap-2">
+        <button class="modal-tab px-4 py-2 text-sm font-semibold rounded-t-lg border-b-2 border-cyan-400 text-white cursor-pointer" data-tab="biblio">Bibliografía (APA)</button>
+        <button class="modal-tab px-4 py-2 text-sm font-semibold rounded-t-lg border-b-2 border-transparent text-slate-400 hover:text-white cursor-pointer" data-tab="ia">Uso Ético de IA</button>
+        <button class="modal-tab px-4 py-2 text-sm font-semibold rounded-t-lg border-b-2 border-transparent text-slate-400 hover:text-white cursor-pointer" data-tab="dialogo">Diálogo Grupal</button>
+      </div>
+
+      <div class="p-6 max-h-[65vh] overflow-y-auto text-sm text-slate-200 leading-relaxed">
+        <!-- Pestaña 1 -->
+        <div id="tab-biblio" class="tab-content space-y-3">
+          <p class="text-xs font-display uppercase tracking-wider text-cyan-300">Bibliografía obligatoria del programa</p>
+          <ul class="space-y-2.5 list-none p-0 m-0">
+            <li class="bg-white/5 border border-white/10 rounded-lg py-3 pr-4 pl-8 -indent-4 text-left">
+              Connell, R. (2013). Hombres, masculinidades y violencia de género. En S. Cruz (Coord.), <em>Vida, muerte y resistencia. Una aproximación desde la violencia, el género y la cultura</em> (pp. 261–280). El Colegio de la Frontera Norte / Juan Pablos Editor.
+            </li>
+            <li class="bg-white/5 border border-white/10 rounded-lg py-3 pr-4 pl-8 -indent-4 text-left">
+              Butler, J. (2009). <em>Marcos de guerra: las vidas lloradas</em> (y <em>Cuerpos que importan</em>, 2006). Paidós.
+            </li>
+          </ul>
+          <p class="text-xs font-display uppercase tracking-wider text-amber-300 pt-2">Bibliografía complementaria y materiales de clase</p>
+          <ul class="space-y-2.5 list-none pl-4 m-0 text-slate-300">
+            <li class="-indent-4 text-left">Kaufman, M. (1997). Las experiencias contradictorias del poder entre los hombres. En T. Valdés y J. Olavarría (Eds.), <em>Masculinidad/es: poder y crisis</em> (pp. 63–81). FLACSO-Chile.</li>
+            <li class="-indent-4 text-left">Kimmel, M. (1997). Homofobia, temor, vergüenza y silencio en la identidad masculina. En T. Valdés y J. Olavarría (Eds.), <em>Masculinidad/es: poder y crisis</em> (pp. 49–62). FLACSO-Chile.</li>
+            <li class="-indent-4 text-left">Heise, L. (1998, en Vives, 2011), Valencia, S. (2014) y Segato, R. (<em>Contrapedagogías de la crueldad</em>). Materiales de clase: <em>Temas Selectos sobre Perspectiva de Género I</em> (ENES Juriquilla, UNAM).</li>
+          </ul>
+        </div>
+
+        <!-- Pestaña 2 -->
+        <div id="tab-ia" class="tab-content hidden">
+          <div class="p-4 rounded-xl bg-white/5 border border-white/15 space-y-3">
+            <p class="text-xs font-display uppercase tracking-wider text-cyan-300">Nota al pie sobre uso ético de Inteligencia Artificial</p>
+            <p class="text-slate-200 leading-relaxed">
+              En cumplimiento con los lineamientos de transparencia académica de la asignatura, se declara que se utilizó una herramienta de Inteligencia Artificial bajo la dirección del estudiante como apoyo para el diseño visual y la implementación técnica de esta interfaz interactiva.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pestaña 3 -->
+        <div id="tab-dialogo" class="tab-content hidden">
+          <div class="p-6 rounded-2xl bg-gradient-to-br from-rose-500/15 via-slate-900/90 to-cyan-500/15 border border-white/20 text-center space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-display tracking-widest text-white">
+              PREGUNTAS PARA EL CIERRE EN CLASE
+            </span>
+            <p class="text-lg sm:text-xl font-bold text-white leading-snug">
+              1. “En nuestra vida diaria, redes o carreras, ¿qué <span class="text-rose-400">‘proceso en sobrecarga’ (94°C)</span> del mandato masculino vemos con más frecuencia?”
+            </p>
+            <p class="text-base sm:text-lg font-medium text-cyan-200 leading-snug">
+              2. “¿Qué <span class="text-emerald-300">‘parche’ de cuidado (38°C)</span> podemos aplicar hoy mismo con nuestrxs compañerxs?”
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       LÓGICA JAVASCRIPT (7 PIEZAS × 2 MODOS TÉRMICOS + CLOSE-UPS SVG)
+       ========================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* Generadores de SVG Close-Up reactivos al modo (94°C sobrecarga vs 38°C óptimo) */
+      function hwSvgBuilder(id, overload) {
+        const c1 = overload ? '#ff2e4c' : '#00e5ff';
+        const c2 = overload ? '#ff7b00' : '#00ffa3';
+        const badge = overload ? '94°C · ALERTA' : '38°C · ÓPTIMO';
+        const heatWaves = overload
+          ? `<path d="M55 28 Q62 18 55 8 M365 28 Q372 18 365 8" stroke="#ff7b00" stroke-width="2.2" fill="none" opacity="0.85"/>`
+          : `<path d="M40 165 H110 M310 165 H380" stroke="#00ffa3" stroke-width="2" stroke-dasharray="6 5" opacity="0.7"/>`;
+
+        switch (id) {
+          case 0: // Gabinete
+            return `<svg viewBox="0 0 420 190" class="w-full h-full max-h-[180px]">
+              <rect x="70" y="16" width="280" height="158" rx="12" fill="#0d111d" stroke="${c1}" stroke-width="2.4"/>
+              <rect x="86" y="30" width="190" height="130" rx="6" fill="#05070f" stroke="${overload ? '#7f1d1d' : '#1e3a5f'}" stroke-width="1.6"/>
+              <rect x="286" y="30" width="48" height="130" rx="6" fill="url(#hexMesh)" stroke="${c2}" stroke-opacity="0.7"/>
+              ${heatWaves}
+              <text x="181" y="88" text-anchor="middle" fill="${c1}" font-size="11.5" font-weight="800" font-family="Orbitron, sans-serif">${overload ? 'MOLDE CERRADO' : 'CHASIS MODULAR'}</text>
+              <text x="181" y="108" text-anchor="middle" fill="#cbd5e1" font-size="9.5">${badge}</text>
+            </svg>`;
+          case 1: // Motherboard
+            return `<svg viewBox="0 0 420 190" class="w-full h-full max-h-[180px]">
+              <rect x="44" y="14" width="332" height="162" rx="6" fill="#0a0e18" stroke="${c1}" stroke-width="2.2"/>
+              <g stroke="${overload ? '#ff7b00' : '#00e5ff'}" stroke-width="1.6" fill="none" opacity="0.75">
+                <path d="M90 46 H170 L188 64 H258"/><path d="M118 128 H236 L252 144 H322"/>
+              </g>
+              <rect x="56" y="26" width="30" height="90" rx="3" fill="url(#brushedAlum)" stroke="#64748b"/>
+              <rect x="60" y="34" width="3.5" height="74" fill="${c1}"/>
+              <rect x="118" y="56" width="62" height="54" rx="4" fill="#1e293b" stroke="${c2}"/>
+              <circle cx="92" cy="148" r="10" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+              <rect x="282" y="116" width="80" height="48" rx="4" fill="url(#brushedAlum)" stroke="${c1}"/>
+              <text x="322" y="144" text-anchor="middle" fill="${c2}" font-size="9" font-weight="800" font-family="Orbitron, sans-serif">${overload ? 'CORTO' : 'Z890 OK'}</text>
+              ${heatWaves}
+            </svg>`;
+          case 2: // PSU
+            return `<svg viewBox="0 0 420 190" class="w-full h-full max-h-[180px]">
+              <rect x="48" y="30" width="324" height="128" rx="12" fill="#0d1220" stroke="${c1}" stroke-width="2.4"/>
+              <circle cx="120" cy="94" r="40" fill="#030712" stroke="${c2}" stroke-width="2"/>
+              <g class="fan-rotor" stroke="${c1}" stroke-width="2.2">
+                <line x1="120" y1="58" x2="120" y2="130"/><line x1="84" y1="94" x2="156" y2="94"/>
+                <line x1="94" y1="68" x2="146" y2="120"/><line x1="146" y1="68" x2="94" y2="120"/>
+              </g>
+              <circle cx="120" cy="94" r="8" fill="${c2}"/>
+              <rect x="184" y="54" width="168" height="80" rx="8" fill="#090d16" stroke="${c1}" stroke-opacity="0.6"/>
+              <text x="268" y="88" text-anchor="middle" fill="${c2}" font-size="14" font-weight="800" font-family="Orbitron, sans-serif">850W GOLD</text>
+              <text x="268" y="110" text-anchor="middle" fill="#e2e8f0" font-size="9.5">${overload ? 'VOLTAJE SIN LÍMITE' : 'ENERGÍA REGULADA'}</text>
+              ${heatWaves}
+            </svg>`;
+          case 3: // CPU
+            return `<svg viewBox="0 0 420 190" class="w-full h-full max-h-[180px]">
+              ${overload ? `<circle cx="210" cy="95" r="82" fill="url(#thermalGlow)" opacity="0.55"/>` : ''}
+              <rect x="134" y="18" width="152" height="154" rx="12" fill="#0d3b3e" stroke="${c1}" stroke-width="2.4"/>
+              <rect x="156" y="36" width="108" height="118" rx="10" fill="url(#nickelIHS)" stroke="#475569" stroke-width="2"/>
+              <text x="210" y="84" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="900" font-family="Orbitron, sans-serif">CORE i9</text>
+              <text x="210" y="104" text-anchor="middle" fill="${overload ? '#b91c1c' : '#047857'}" font-size="10.5" font-weight="800" font-family="monospace">${badge}</text>
+              <text x="210" y="124" text-anchor="middle" fill="#334155" font-size="8.5" font-weight="700" font-family="Orbitron, sans-serif">${overload ? 'OVERCLOCK 100%' : 'UNDERVOLT OK'}</text>
+              ${heatWaves}
+            </svg>`;
+          case 4: // RAM
+            return `<svg viewBox="0 0 420 190" class="w-full h-full max-h-[180px]">
+              ${[86, 152, 218, 284].map(x => `
+                <rect x="${x}" y="18" width="44" height="150" rx="5" fill="#182032" stroke="${c1}" stroke-width="2"/>
+                <rect x="${x + 16}" y="26" width="12" height="130" rx="3" fill="${c2}"/>
+                <rect x="${x + 8}" y="168" width="28" height="6" rx="1" fill="#fbbf24"/>
+              `).join('')}
+              <rect x="128" y="76" width="164" height="32" rx="8" fill="rgba(4,7,16,0.9)" stroke="${c1}"/>
+              <text x="210" y="96" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800" font-family="Orbitron, sans-serif">${overload ? 'RAM 99% SATURADA' : 'RAM LIBERADA · 32%'}</text>
+            </svg>`;
+          case 5: // GPU + Wi-Fi
+            return `<svg viewBox="0 0 420 190" class="w-full h-full max-h-[180px]">
+              <rect x="26" y="28" width="368" height="92" rx="10" fill="#0f172a" stroke="${c1}" stroke-width="2.2"/>
+              <rect x="34" y="34" width="352" height="4" rx="2" fill="${c2}"/>
+              <rect x="36" y="46" width="348" height="64" rx="4" fill="url(#alumFins)"/>
+              <line x1="42" y1="78" x2="378" y2="78" stroke="url(#copperPipe)" stroke-width="4.5"/>
+              <rect x="56" y="50" width="184" height="54" rx="6" fill="#0b1120" stroke="${c1}"/>
+              <text x="148" y="82" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900" font-family="Orbitron, sans-serif">GDDR7 VRAM</text>
+              <rect x="256" y="134" width="138" height="34" rx="6" fill="#0f172a" stroke="${c2}" stroke-width="1.6"/>
+              <text x="325" y="155" text-anchor="middle" fill="${c2}" font-size="10" font-weight="800" font-family="Orbitron, sans-serif">${overload ? 'WI-FI · ODIO' : 'WI-FI · FIREWALL'}</text>
+            </svg>`;
+          default: // AIO Cooling
+            return `<svg viewBox="0 0 420 190" class="w-full h-full max-h-[180px]">
+              <rect x="36" y="18" width="348" height="56" rx="10" fill="#09111b" stroke="${c1}" stroke-width="2.2"/>
+              ${[106, 210, 314].map(cx => `
+                <circle cx="${cx}" cy="46" r="19" fill="#030712" stroke="${c2}" stroke-width="1.6"/>
+                <g class="fan-rotor" stroke="${c1}" stroke-width="1.8"><line x1="${cx}" y1="30" x2="${cx}" y2="62"/><line x1="${cx - 16}" y1="46" x2="${cx + 16}" y2="46"/></g>
+              `).join('')}
+              <path d="M140 74 C140 134, 180 134, 210 134 C240 134, 280 134, 280 74" fill="none" stroke="${c1}" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="210" cy="134" r="26" fill="#020617" stroke="${c2}" stroke-width="2.4"/>
+              <text x="210" y="138" text-anchor="middle" fill="${c1}" font-size="12" font-weight="800" font-family="Orbitron, sans-serif">${overload ? '94°C' : '38°C'}</text>
+            </svg>`;
+        }
+      }
+
+      /* Generador de SVG ilustrativo del Caso (94°C Breaking Bad vs 38°C Práctica Universitaria) */
+      function caseSvgBuilder(titleTop, line1, line2, overload) {
+        const bg = overload ? '#18060c' : '#051420';
+        const c1 = overload ? '#ff2e4c' : '#00e5ff';
+        const c2 = overload ? '#ff7b00' : '#00ffa3';
+        const icon = overload
+          ? `<polygon points="210,34 238,84 182,84" fill="rgba(255,46,76,0.22)" stroke="${c1}" stroke-width="2.2"/>
+             <text x="210" y="75" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900">!</text>`
+          : `<circle cx="210" cy="60" r="24" fill="rgba(0,255,163,0.16)" stroke="${c2}" stroke-width="2.2"/>
+             <path d="M198 60 L206 68 L223 51" fill="none" stroke="${c2}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+        return `<svg viewBox="0 0 420 175" class="w-full h-full max-h-[165px]">
+          <rect width="420" height="175" rx="8" fill="${bg}"/>
+          <rect x="14" y="14" width="392" height="147" rx="8" fill="none" stroke="${c1}" stroke-opacity="0.4" stroke-dasharray="6 4"/>
+          ${icon}
+          <text x="210" y="108" text-anchor="middle" fill="${c2}" font-size="11" font-weight="800" font-family="Orbitron, sans-serif" letter-spacing="1">${titleTop}</text>
+          <text x="210" y="129" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="600">${line1}</text>
+          <text x="210" y="147" text-anchor="middle" fill="#cbd5e1" font-size="10.5">${line2}</text>
+        </svg>`;
+      }
+
+      /* ======================================================================
+         DATOS DE LAS 7 PIEZAS (CONTENIDO EXACTO EN DOBLE MODO 94°C / 38°C)
+         ====================================================================== */
+      const PARTS = [
+        {
+          id: 0,
+          code: 'PIEZA 01 / 07 // GABINETE (CHASIS ATX)',
+          shortName: '01 Gabinete',
+          hwLabel: 'Chasis ATX',
+          overload: {
+            subtema: 'El molde rígido y las 4 jerarquías',
+            analogy: 'Una caja cerrada de medidas estrictas: solo lo que cumple la regla encaja; lo diferente queda fuera.',
+            points: [
+              'No existe una sola masculinidad, sino jerarquías: hegemónica, cómplice, subordinada y marginada.',
+              'Estas posiciones se definen comparándose frente a otros hombres y frente a lo femenino.',
+              'Quien no encaja en el molde es excluido o desvalorizado.'
+            ],
+            caseText: 'Al inicio, Walter se siente desplazado y “menos hombre” frente a la actitud dominante de su cuñado Hank y el éxito económico de sus exsocios.',
+            theory: 'Connell (2013).',
+            caseCaption: 'Breaking Bad (Piloto): Walter desplazado frente a la masculinidad hegemónica de su entorno.',
+            caseSvg: caseSvgBuilder('BREAKING BAD · PILOTO', 'Walter desplazado frente a Hank y sus exsocios', 'Jerarquías: hegemónica vs. subordinada', true)
+          },
+          reconfigured: {
+            subtema: 'Arquitectura abierta y plural',
+            analogy: 'Un gabinete modular y ventilado donde distintas configuraciones conviven sin chocar.',
+            points: [
+              'Reconocer que hay muchas formas válidas y respetuosas de ser hombre.',
+              'Dejar de medir el valor de las personas por dinero, fuerza física u orientación sexual.',
+              'Cuestionar los moldes cerrados que generan discriminación.'
+            ],
+            caseText: 'Construir espacios en la facultad donde todas las identidades y estilos de expresión se respeten sin burlas ni jerarquías.',
+            theory: 'Connell (2013) · Butler (2009).',
+            caseCaption: 'Práctica en la facultad: convivencia plural sin moldes rígidos ni exclusión.',
+            caseSvg: caseSvgBuilder('PRÁCTICA EN LA FACULTAD', 'Espacios abiertos para todas las identidades', 'Respeto sin burlas ni jerarquías', false)
+          }
+        },
+        {
+          id: 1,
+          code: 'PIEZA 02 / 07 // TARJETA MADRE (MOTHERBOARD)',
+          shortName: '02 Motherboard',
+          hwLabel: 'PCB Z890',
+          overload: {
+            subtema: 'La red que normaliza la violencia',
+            analogy: 'Cuando las pistas de la placa tienen cortocircuito, la falla se propaga a todas las piezas conectadas.',
+            points: [
+              'La violencia de género no es un hecho aislado ni “un mal día”, sino un sistema conectado.',
+              'Opera en 4 niveles (modelo ecológico): individuo, vínculos cercanos, instituciones y cultura.',
+              'El entorno económico y cultural legitima la violencia como camino al éxito.'
+            ],
+            caseText: 'Las presiones económicas, el sistema de salud y la cultura del crimen organizado se conectan para empujar y justificar la violencia de Walter.',
+            theory: 'Heise (en Vives, 2011) · Valencia (2014).',
+            caseCaption: 'Modelo ecológico en Breaking Bad: presión económica, salud y cultura conectadas.',
+            caseSvg: caseSvgBuilder('MODELO ECOLÓGICO EN RED', 'Individuo · Familia · Instituciones · Cultura', 'La violencia se legitima como vía al éxito', true)
+          },
+          reconfigured: {
+            subtema: 'Conexiones sanas y trama comunitaria',
+            analogy: 'Pistas limpias y protegidas que comunican cada pieza de manera segura y sin cortocircuitos.',
+            points: [
+              'Si el problema está en red, la solución también es colectiva, no solo individual.',
+              'Reconstruir vínculos de confianza y apoyo mutuo corta la normalización de la violencia.',
+              'Cuidar las reglas de convivencia en nuestros grupos cercanos transforma el sistema.'
+            ],
+            caseText: 'Fomentar equipos de desarrollo en ingeniería basados en el respeto y la escucha, rechazando ambientes tóxicos o de competencia agresiva.',
+            theory: 'Segato (Contrapedagogías).',
+            caseCaption: 'Equipos de ingeniería: colaboración sana que corta ambientes tóxicos.',
+            caseSvg: caseSvgBuilder('TRAMA COMUNITARIA EN TI', 'Equipos de desarrollo con escucha y respeto', 'Soluciones colectivas frente a lo tóxico', false)
+          }
+        },
+        {
+          id: 2,
+          code: 'PIEZA 03 / 07 // FUENTE DE PODER (PSU)',
+          shortName: '03 PSU',
+          hwLabel: '850W Gold',
+          overload: {
+            subtema: 'Dividendo patriarcal y mandato de proveer',
+            analogy: 'Una fuente sin regulador de voltaje: envía energía sin límite hasta quemar los circuitos.',
+            points: [
+              'El dividendo patriarcal es la ventaja colectiva que reciben los hombres en este sistema.',
+              'El mandato del “hombre proveedor” exige cargar con todo el control económico sin pedir ayuda.',
+              'Muchas veces “proveer” se usa como excusa para justificar autoridad y abuso.'
+            ],
+            caseText: 'Walter dice “lo hago por mi familia”, pero pronto el dinero deja de ser necesidad y se vuelve combustible para su ego y necesidad de mando.',
+            theory: 'Connell (2013).',
+            caseCaption: 'De “proveer” al ego: el dinero como combustible del control y el dividendo patriarcal.',
+            caseSvg: caseSvgBuilder('MANDATO DEL PROVEEDOR', '“Lo hago por mi familia” → Ego y mando', 'Dividendo patriarcal sin regulación', true)
+          },
+          reconfigured: {
+            subtema: 'Energía regulada y corresponsabilidad',
+            analogy: 'Fuente certificada con regulación inteligente: entrega la energía justa sin sobrecargar ningún componente.',
+            points: [
+              'Reconocer y nombrar el dividendo patriarcal para renunciar a usarlo sobre otras personas.',
+              'Compartir tanto el sustento económico como las tareas de cuidado de forma justa.',
+              'Entender que pedir o aceptar apoyo no quita valor ni dignidad.'
+            ],
+            caseText: 'Repartir equitativamente las tareas técnicas y de organización en los proyectos escolares y en el hogar, sin acaparar el control ni evadir cuidados.',
+            theory: 'Connell (2013).',
+            caseCaption: 'Corresponsabilidad: repartir tareas técnicas, organización y cuidados de forma justa.',
+            caseSvg: caseSvgBuilder('CORRESPONSABILIDAD JUSTA', 'Repartir tareas técnicas y de cuidado', 'Pedir apoyo no quita dignidad', false)
+          }
+        },
+        {
+          id: 3,
+          code: 'PIEZA 04 / 07 // PROCESADOR (CPU)',
+          shortName: '04 CPU',
+          hwLabel: 'Core i9 LGA',
+          overload: {
+            subtema: 'Masculinidad hegemónica y violencia expresiva',
+            analogy: 'Overclocking extremo al 100%: el cerebro fuerza todos sus núcleos para mandar sobre todo, disparando el calor a 94°C.',
+            points: [
+              'La masculinidad hegemónica exige mostrar control, fuerza y nunca aceptar debilidad.',
+              'La violencia expresiva no solo busca un objetivo práctico, sino demostrar poder frente a otros hombres.',
+              'Al reprimir otras emociones, la ira queda como la única emoción permitida.'
+            ],
+            caseText: 'Al asumir a Heisenberg (“Say my name”), Walter usa la intimidación y la violencia para afirmar que él está en la cima de la jerarquía.',
+            theory: 'Connell (2013).',
+            caseCaption: 'Heisenberg (“Say my name”): intimidación y violencia expresiva para afirmar jerarquía.',
+            caseSvg: caseSvgBuilder('HEISENBERG · “SAY MY NAME”', 'Violencia expresiva para exigir obediencia', 'La ira como única emoción permitida', true)
+          },
+          reconfigured: {
+            subtema: 'Gestión ética del poder y cambio histórico',
+            analogy: 'Undervolting y balanceo de cargas: trabaja con la misma capacidad a 38°C, cooperando sin quemar nada.',
+            points: [
+              'Las masculinidades son construcciones históricas: se aprenden y, por tanto, pueden cambiar.',
+              'Desobedecer el mandato significa liderar o colaborar sin imponer ni humillar.',
+              'Permitirse sentir y expresar tristeza, miedo o duda sin convertirlo todo en enojo.'
+            ],
+            caseText: 'Al trabajar en equipo o debatir una solución de código, escuchar todas las ideas por igual en vez de buscar ganar la discusión a la fuerza.',
+            theory: 'Connell (2013).',
+            caseCaption: 'Liderazgo horizontal: escuchar todas las ideas en un equipo de código sin imponer.',
+            caseSvg: caseSvgBuilder('GESTIÓN ÉTICA DEL PODER', 'Debatir código escuchando por igual', 'Colaborar sin imponer ni humillar', false)
+          }
+        },
+        {
+          id: 4,
+          code: 'PIEZA 05 / 07 // MEMORIA RAM (DDR5)',
+          shortName: '05 RAM',
+          hwLabel: '4× DDR5 RGB',
+          overload: {
+            subtema: 'Ciclo de vigilancia: temor, vergüenza y silencio',
+            analogy: 'Procesos basura en segundo plano saturando el 99% de la memoria y bloqueando respuestas sanas.',
+            points: [
+              'La masculinidad nunca se da por ganada: siempre se vigila bajo la mirada de otros hombres.',
+              'La homofobia reguladora es el miedo a parecer débil, afeminado o “poco hombre”.',
+              'La vergüenza produce silencio cómplice: callar ante el sexismo para no quedar fuera del grupo.'
+            ],
+            caseText: 'Por orgullo y miedo a verse vulnerable frente a otros hombres, Walter rechaza ayuda legítima y oculta sus miedos detrás de una fachada fría.',
+            theory: 'Kimmel (1997).',
+            caseCaption: 'Orgullo y fachada fría: rechazar ayuda legítima por miedo a mostrarse vulnerable.',
+            caseSvg: caseSvgBuilder('VIGILANCIA HOMOSOCIAL', 'Temor → Vergüenza → Silencio cómplice', 'Miedo a parecer débil ante otros hombres', true)
+          },
+          reconfigured: {
+            subtema: 'Liberar memoria y romper la cofradía',
+            analogy: 'Cierre de procesos parásitos: la RAM se libera y el sistema responde con claridad y rapidez.',
+            points: [
+              'Romper la cofradía implica dejar de encubrir conductas machistas por lealtad de grupo.',
+              'Hablar cuando alguien hace un comentario sexista u homofóbico frena el ciclo del miedo.',
+              'Reconocer la vulnerabilidad propia quita el peso de fingir invencibilidad todo el tiempo.'
+            ],
+            caseText: 'No reírse ni guardar silencio en chats, laboratorios o reuniones cuando ocurren burlas discriminatorias hacia compañerxs o disidencias.',
+            theory: 'Kimmel (1997).',
+            caseCaption: 'Romper el silencio en chats y laboratorios frente a burlas discriminatorias.',
+            caseSvg: caseSvgBuilder('ROMPER LA COFRADÍA', 'No callar ante comentarios discriminatorios', 'En chats, laboratorios y reuniones', false)
+          }
+        },
+        {
+          id: 5,
+          code: 'PIEZA 06 / 07 // TARJETA GRÁFICA (GPU) Y WI-FI',
+          shortName: '06 GPU / Wi-Fi',
+          hwLabel: 'GDDR7 + Wi-Fi 7',
+          overload: {
+            subtema: 'Tríada de la violencia y “Machosfera” digital',
+            analogy: 'Renderiza fallos visibles en pantalla y la antena Wi-Fi propaga contenido malicioso hacia la red.',
+            points: [
+              'Poder y dolor conviven en la tríada de la violencia: contra mujeres, contra otros hombres y contra uno mismo.',
+              'En internet, las tecnologías de género digitales (la machosfera, foros redpill y divisiones “alfa/beta”) explotan la soledad juvenil.',
+              'El discurso de odio en línea escala hacia violencias reales contra mujeres y personas LGBTI+.'
+            ],
+            caseText: 'Walter ejerce control psicológico sobre Skyler, entra en guerras letales con otros hombres y acaba aislado y autodestruido.',
+            theory: 'Kaufman (1997) · De Lauretis (en Valencia, 2014).',
+            caseCaption: 'Tríada en Breaking Bad y su eco actual en foros de odio y la “machosfera”.',
+            caseSvg: caseSvgBuilder('TRÍADA Y MACHOSFERA', 'Mujeres (Skyler) · Otros hombres · Uno mismo', 'Discursos de odio escalan de la red a lo real', true)
+          },
+          reconfigured: {
+            subtema: 'Tecnología crítica y vínculos sin violencia',
+            analogy: 'Salida gráfica limpia y conexión protegida con firewall contra discursos de odio.',
+            points: [
+              'Desactivar la tríada exige frenar la agresión hacia los demás y cuidar la propia salud física y mental.',
+              'Cuestionar contenidos digitales que venden odio o competencia tóxica entre varones.',
+              'La tecnología no es neutral: quienes la construimos decidimos qué valores reproduce.'
+            ],
+            caseText: 'Desde la Ingeniería en Computación, promover comunidades gamer y espacios digitales seguros, y diseñar algoritmos libres de sesgos de género.',
+            theory: 'Kaufman (1997) · Butler (2009).',
+            caseCaption: 'Ingeniería ética: comunidades gamer seguras y algoritmos libres de sesgos.',
+            caseSvg: caseSvgBuilder('TECNOLOGÍA CRÍTICA (TI)', 'Comunidades gamer y digitales seguras', 'Algoritmos libres de sesgos de género', false)
+          }
+        },
+        {
+          id: 6,
+          code: 'PIEZA 07 / 07 // ENFRIAMIENTO LÍQUIDO (AIO)',
+          shortName: '07 Enfriamiento',
+          hwLabel: 'AIO 360mm',
+          overload: {
+            subtema: 'Colapso térmico: pedagogía de la crueldad',
+            analogy: 'Bomba detenida y radiador obstruido: el calor acumulado no se disipa y destruye el equipo.',
+            points: [
+              'La pedagogía de la crueldad enseña a ver a las personas como objetos y a insensibilizarse ante el dolor.',
+              'La distancia afectiva impide crear vínculos cercanos y pedir ayuda a tiempo.',
+              'El mandato masculino termina atrapando y dañando también a quien intenta cumplirlo.'
+            ],
+            caseText: 'Sin ningún límite ni cuidado, el sistema de Walter colapsa por completo: destruye su hogar, sus relaciones y su propia vida.',
+            theory: 'Segato · Kaufman (1997).',
+            caseCaption: 'Colapso total: sin límites ni cuidado, el mandato destruye también a quien lo ejerce.',
+            caseSvg: caseSvgBuilder('PEDAGOGÍA DE LA CRUELDAD', 'Distancia afectiva e insensibilización', 'Colapso del hogar, vínculos y vida propia', true)
+          },
+          reconfigured: {
+            subtema: 'Contrapedagogías del cuidado (Mantenimiento diario)',
+            analogy: 'Refrigeración líquida activa y mantenimiento constante: mantiene todo el hardware estable a 38°C.',
+            points: [
+              'Las contrapedagogías recuperan la empatía, el cuidado de lo vivo y el afecto cotidiano.',
+              'Ser antipatriarcal no es una etiqueta que se declara una vez, sino una práctica que se revisa diario.',
+              'Cuidar y dejarse cuidar fortalece a toda la comunidad.'
+            ],
+            caseText: 'Construir amistades donde se pueda hablar con honestidad, asumir corresponsabilidad afectiva y mantenerse en aprendizaje continuo.',
+            theory: 'Segato · Connell (2013).',
+            caseCaption: 'Mantenimiento continuo: empatía, honestidad y corresponsabilidad afectiva.',
+            caseSvg: caseSvgBuilder('CONTRAPEDAGOGÍAS DEL CUIDADO', 'Empatía, afecto y aprendizaje continuo', 'Práctica diaria, no una etiqueta fija', false)
+          }
+        }
+      ];
+
+      /* ======================================================================
+         ESTADO GLOBAL (INICIA EN SOBRECARGA 94°C POR DEFECTO)
+         ====================================================================== */
+      let isOverload = true;
+      let currentPartIndex = null;
+      const visitedSet = new Set();
+
+      /* Referencias DOM */
+      const vistaPc = document.getElementById('vista-pc');
+      const vistaDetalle = document.getElementById('vista-detalle');
+      const pcSvg = document.getElementById('pc-svg');
+      const pillNav = document.getElementById('pill-nav');
+      const progressCounter = document.getElementById('progress-counter');
+      const headerStatusDot = document.getElementById('header-status-dot');
+
+      const aioLcdTemp = document.getElementById('aio-lcd-temp');
+      const aioLcdRing = document.getElementById('aio-lcd-ring');
+      const cpuSvgMode = document.getElementById('cpu-svg-mode');
+      const powerLed = document.getElementById('power-led');
+      const shroudLed = document.getElementById('shroud-led');
+
+      const tooltip = document.getElementById('pc-tooltip');
+      const tooltipCode = document.getElementById('tooltip-code');
+      const tooltipName = document.getElementById('tooltip-name');
+      const tooltipSub = document.getElementById('tooltip-sub');
+      const toastMsg = document.getElementById('toast-msg');
+
+      /* Detalle */
+      const detailCode = document.getElementById('detail-code');
+      const detailStatusBadge = document.getElementById('detail-status-badge');
+      const detailTempPercent = document.getElementById('detail-temp-percent');
+      const detailTempBar = document.getElementById('detail-temp-bar');
+      const detailTitle = document.getElementById('detail-title');
+      const detailAnalogy = document.getElementById('detail-analogy');
+      const detailPoints = document.getElementById('detail-points');
+      const detailCaseLabel = document.getElementById('detail-case-label');
+      const detailCaseText = document.getElementById('detail-case-text');
+      const detailTheory = document.getElementById('detail-theory');
+
+      const hwCardHeader = document.getElementById('hw-card-header');
+      const hwCardLabel = document.getElementById('hw-card-label');
+      const hwVisualContainer = document.getElementById('hw-visual-container');
+      const caseCardHeader = document.getElementById('case-card-header');
+      const caseVisualContainer = document.getElementById('case-visual-container');
+      const caseCaption = document.getElementById('case-caption');
+
+      const uploadHwInput = document.getElementById('upload-hw-input');
+      const resetHwBtn = document.getElementById('reset-hw-btn');
+      const uploadCaseInput = document.getElementById('upload-case-input');
+      const resetCaseBtn = document.getElementById('reset-case-btn');
+
+      const modalInfo = document.getElementById('modal-info');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+
+      /* Toast */
+      let toastTimer = null;
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toastMsg.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastMsg.classList.remove('show'), 2300);
+      }
+
+      /* Storage independiente por pieza y modo térmico */
+      const modeKey = () => (isOverload ? '94' : '38');
+      const storageKey = (id, type) => `arq_masc_v3_${id}_${modeKey()}_${type}`;
+      function safeGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
+      function safeSet(k, v) { try { localStorage.setItem(k, v); } catch { showToast('Imagen cargada solo para esta sesión.'); } }
+      function safeDel(k) { try { localStorage.removeItem(k); } catch {} }
+
+      /* Aplicar estado térmico en toda la app (PC + Ficha activa) */
+      function applyThermalMode(overload, announce = false) {
+        isOverload = overload;
+        document.body.classList.toggle('mode-overload', isOverload);
+
+        /* Actualizar botones segmentados en ambas vistas */
+        document.querySelectorAll('.btn-set-overload').forEach((b) => {
+          b.classList.toggle('active-overload', isOverload);
+        });
+        document.querySelectorAll('.btn-set-reconfigured').forEach((b) => {
+          b.classList.toggle('active-reconfigured', !isOverload);
+        });
+
+        /* Actualizar colores dinámicos del SVG de la PC */
+        const c1 = isOverload ? '#ff2e4c' : '#00e5ff';
+        const c2 = isOverload ? '#ff7b00' : '#00ffa3';
+        document.getElementById('rgbV-1').setAttribute('stop-color', c1);
+        document.getElementById('rgbV-2').setAttribute('stop-color', c2);
+        document.getElementById('rgbV-3').setAttribute('stop-color', c1);
+        document.getElementById('rgbH-1').setAttribute('stop-color', c1);
+        document.getElementById('rgbH-2').setAttribute('stop-color', c2);
+        document.getElementById('rgbH-3').setAttribute('stop-color', c1);
+        document.getElementById('fanGlow-1').setAttribute('stop-color', c1);
+        document.getElementById('fanGlow-2').setAttribute('stop-color', c2);
+
+        powerLed.setAttribute('fill', c1);
+        shroudLed.setAttribute('stroke', c1);
+        aioLcdRing.setAttribute('stroke', c1);
+        aioLcdTemp.textContent = isOverload ? '94°C' : '38°C';
+        aioLcdTemp.setAttribute('fill', isOverload ? '#ff4d6d' : '#00ffa3');
+        cpuSvgMode.textContent = isOverload ? 'OC 94°C' : 'OK 38°C';
+        cpuSvgMode.setAttribute('fill', isOverload ? '#b91c1c' : '#047857');
+
+        headerStatusDot.className = isOverload
+          ? 'w-2 h-2 rounded-full bg-rose-500 animate-ping'
+          : 'w-2 h-2 rounded-full bg-emerald-400';
+
+        /* Si estamos dentro de una pieza, re-renderizar su contenido inmediatamente */
+        if (currentPartIndex !== null && !vistaDetalle.classList.contains('view-hidden')) {
+          renderDetailContent(currentPartIndex);
+        }
+
+        if (announce) {
+          showToast(isOverload
+            ? '🔥 Modo Sobrecarga 94°C — Fallo Patriarcal'
+            : '❄️ Modo Reconfigurado 38°C — Parche Antipatriarcal');
+        }
+      }
+
+      document.querySelectorAll('.btn-set-overload').forEach((b) => {
+        b.addEventListener('click', () => { if (!isOverload) applyThermalMode(true, true); });
+      });
+      document.querySelectorAll('.btn-set-reconfigured').forEach((b) => {
+        b.addEventListener('click', () => { if (isOverload) applyThermalMode(false, true); });
+      });
+
+      /* Píldoras inferiores y progreso */
+      function renderPills() {
+        pillNav.innerHTML = '';
+        PARTS.forEach((p) => {
+          const btn = document.createElement('button');
+          btn.className = 'pill-btn' + (visitedSet.has(p.id) ? ' visited' : '');
+          btn.innerHTML = `<span class="w-2 h-2 rounded-full ${visitedSet.has(p.id) ? 'bg-emerald-400' : 'bg-white/60'}"></span><span>${p.shortName}</span>`;
+          btn.addEventListener('click', () => openPart(p.id));
+          pillNav.appendChild(btn);
+        });
+        progressCounter.textContent = `${visitedSet.size} / ${PARTS.length} piezas exploradas`;
+      }
+
+      /* Renderizar contenido de la ficha según pieza y modo térmico actual */
+      function renderDetailContent(idx) {
+        const p = PARTS[idx];
+        const data = isOverload ? p.overload : p.reconfigured;
+
+        detailCode.textContent = p.code;
+        hwCardLabel.textContent = p.hwLabel;
+
+        if (isOverload) {
+          detailStatusBadge.textContent = '⚠️ ALERTA TÉRMICA: 94°C // SOBRECARGA PATRIARCAL';
+          detailStatusBadge.className = 'font-display text-[11px] sm:text-xs font-extrabold tracking-widest uppercase text-rose-400';
+          detailTempPercent.textContent = '94°C · ESTRÉS CRÍTICO';
+          detailTempBar.style.width = '94%';
+          detailCaseLabel.textContent = 'Caso práctico — Breaking Bad (Walter White)';
+          detailCaseLabel.className = 'text-[10.5px] font-display uppercase tracking-widest text-amber-400';
+          hwCardHeader.textContent = 'Hardware Close-Up · Estado Sobrecalentado';
+          hwCardHeader.className = 'text-[11px] font-display uppercase tracking-widest text-rose-400';
+          caseCardHeader.textContent = 'Ilustración del Caso · Fallo Patriarcal';
+          caseCardHeader.className = 'text-[11px] font-display uppercase tracking-widest text-amber-400';
+        } else {
+          detailStatusBadge.textContent = '✓ ESTADO ÓPTIMO: 38°C // SISTEMA RECONFIGURADO';
+          detailStatusBadge.className = 'font-display text-[11px] sm:text-xs font-extrabold tracking-widest uppercase text-emerald-300';
+          detailTempPercent.textContent = '38°C · ESTABLE';
+          detailTempBar.style.width = '38%';
+          detailCaseLabel.textContent = 'Práctica cotidiana — Universidad / Ingeniería en Computación';
+          detailCaseLabel.className = 'text-[10.5px] font-display uppercase tracking-widest text-cyan-300';
+          hwCardHeader.textContent = 'Hardware Close-Up · Estado Reconfigurado';
+          hwCardHeader.className = 'text-[11px] font-display uppercase tracking-widest text-cyan-300';
+          caseCardHeader.textContent = 'Ilustración del Parche · Práctica Antipatriarcal';
+          caseCardHeader.className = 'text-[11px] font-display uppercase tracking-widest text-emerald-300';
+        }
+
+        detailTitle.textContent = data.subtema;
+        detailAnalogy.textContent = data.analogy;
+        detailCaseText.textContent = data.caseText;
+        detailTheory.textContent = data.theory;
+        caseCaption.textContent = data.caseCaption;
+
+        detailPoints.innerHTML = '';
+        data.points.forEach((txt, i) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-2.5';
+          const dotColor = isOverload ? 'bg-rose-500' : 'bg-cyan-400';
+          li.innerHTML = `<span class="mt-0.5 w-5 h-5 rounded-full ${dotColor} text-slate-950 font-display text-[10px] font-extrabold flex items-center justify-center shrink-0">${i + 1}</span><span>${txt}</span>`;
+          detailPoints.appendChild(li);
+        });
+
+        renderSlot(p.id, 'hw', hwSvgBuilder(p.id, isOverload), hwVisualContainer, resetHwBtn);
+        renderSlot(p.id, 'case', data.caseSvg, caseVisualContainer, resetCaseBtn);
+      }
+
+      /* Abrir detalle de pieza */
+      function openPart(index) {
+        const idx = (index + PARTS.length) % PARTS.length;
+        currentPartIndex = idx;
+        visitedSet.add(PARTS[idx].id);
+
+        renderDetailContent(idx);
+
+        tooltip.classList.remove('visible');
+        pcSvg.classList.remove('has-hover');
+        vistaPc.classList.add('view-hidden');
+        vistaDetalle.classList.remove('view-hidden');
+        vistaDetalle.classList.remove('fade-in-up');
+        void vistaDetalle.offsetWidth;
+        vistaDetalle.classList.add('fade-in-up');
+
+        renderPills();
+      }
+
+      function showHome() {
+        vistaDetalle.classList.add('view-hidden');
+        vistaPc.classList.remove('view-hidden');
+        vistaPc.classList.remove('fade-in-up');
+        void vistaPc.offsetWidth;
+        vistaPc.classList.add('fade-in-up');
+      }
+
+      function renderSlot(id, type, fallbackSvg, container, resetBtn) {
+        const saved = safeGet(storageKey(id, type));
+        if (saved) {
+          container.innerHTML = `<img src="${saved}" alt="Imagen personalizada" class="w-full h-full max-h-[180px] object-cover rounded-lg" />`;
+          resetBtn.classList.remove('hidden');
+        } else {
+          container.innerHTML = fallbackSvg;
+          resetBtn.classList.add('hidden');
+        }
+      }
+
+      /* Carga local de imágenes */
+      function bindUpload(input, type, container, resetBtn) {
+        input.addEventListener('change', () => {
+          const file = input.files && input.files[0];
+          if (!file || currentPartIndex === null) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            safeSet(storageKey(currentPartIndex, type), ev.target.result);
+            container.innerHTML = `<img src="${ev.target.result}" alt="Imagen cargada" class="w-full h-full max-h-[180px] object-cover rounded-lg" />`;
+            resetBtn.classList.remove('hidden');
+            showToast('Imagen guardada para este modo.');
+          };
+          reader.readAsDataURL(file);
+          input.value = '';
+        });
+      }
+      bindUpload(uploadHwInput, 'hw', hwVisualContainer, resetHwBtn);
+      bindUpload(uploadCaseInput, 'case', caseVisualContainer, resetCaseBtn);
+
+      resetHwBtn.addEventListener('click', () => {
+        if (currentPartIndex === null) return;
+        safeDel(storageKey(currentPartIndex, 'hw'));
+        renderSlot(currentPartIndex, 'hw', hwSvgBuilder(currentPartIndex, isOverload), hwVisualContainer, resetHwBtn);
+        showToast('Render SVG restaurado.');
+      });
+      resetCaseBtn.addEventListener('click', () => {
+        if (currentPartIndex === null) return;
+        safeDel(storageKey(currentPartIndex, 'case'));
+        const data = isOverload ? PARTS[currentPartIndex].overload : PARTS[currentPartIndex].reconfigured;
+        renderSlot(currentPartIndex, 'case', data.caseSvg, caseVisualContainer, resetCaseBtn);
+        showToast('Ilustración SVG restaurada.');
+      });
+
+      /* Hover y clic en piezas del SVG panorámico */
+      function setHoverPiece(id, active) {
+        document.querySelectorAll(`.pc-part[data-id="${id}"]`).forEach((el) => el.classList.toggle('is-hovered', active));
+        pcSvg.classList.toggle('has-hover', active);
+      }
+
+      document.querySelectorAll('.pc-part').forEach((el) => {
+        const id = Number(el.getAttribute('data-id'));
+        const p = PARTS[id];
+        el.addEventListener('click', () => openPart(id));
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPart(id); }
+        });
+        el.addEventListener('mouseenter', (e) => {
+          setHoverPiece(id, true);
+          const data = isOverload ? p.overload : p.reconfigured;
+          tooltipCode.textContent = p.code;
+          tooltipName.textContent = data.subtema;
+          tooltipSub.textContent = isOverload ? '🔥 Modo 94°C · Clic para diagnosticar →' : '❄️ Modo 38°C · Clic para ver parche →';
+          tooltip.classList.add('visible');
+          moveTooltip(e);
+        });
+        el.addEventListener('mousemove', moveTooltip);
+        el.addEventListener('mouseleave', () => {
+          setHoverPiece(id, false);
+          tooltip.classList.remove('visible');
+        });
+      });
+
+      function moveTooltip(e) {
+        const x = Math.min(window.innerWidth - 160, Math.max(160, e.clientX));
+        const y = Math.max(85, e.clientY);
+        tooltip.style.left = `${x}px`;
+        tooltip.style.top = `${y}px`;
+      }
+
+      /* Navegación por botones y teclado (1-7, ←, →, ESC, T) */
+      document.getElementById('home-next-btn').addEventListener('click', () => openPart(0));
+      document.getElementById('home-prev-btn').addEventListener('click', () => openPart(PARTS.length - 1));
+      document.getElementById('btn-back-pc').addEventListener('click', showHome);
+      document.getElementById('btn-prev-part').addEventListener('click', () => openPart((currentPartIndex ?? 0) - 1));
+      document.getElementById('btn-next-part').addEventListener('click', () => openPart((currentPartIndex ?? 0) + 1));
+
+      document.addEventListener('keydown', (e) => {
+        if (!modalInfo.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeModal();
+          return;
+        }
+        const inDetail = !vistaDetalle.classList.contains('view-hidden');
+        if (e.key === 'Escape' && inDetail) {
+          showHome();
+        } else if (e.key === 'ArrowRight') {
+          openPart(inDetail ? currentPartIndex + 1 : 0);
+        } else if (e.key === 'ArrowLeft') {
+          openPart(inDetail ? currentPartIndex - 1 : PARTS.length - 1);
+        } else if (e.key === 't' || e.key === 'T') {
+          applyThermalMode(!isOverload, true);
+        } else if (/^[1-7]$/.test(e.key)) {
+          openPart(Number(e.key) - 1);
+        }
+      });
+
+      /* Modal del escudo */
+      function openModal() { modalInfo.classList.remove('hidden'); modalInfo.classList.add('flex'); }
+      function closeModal() { modalInfo.classList.add('hidden'); modalInfo.classList.remove('flex'); }
+      document.querySelectorAll('.open-modal-trigger').forEach((b) => b.addEventListener('click', openModal));
+      closeModalBtn.addEventListener('click', closeModal);
+      modalInfo.addEventListener('click', (e) => { if (e.target === modalInfo) closeModal(); });
+
+      document.querySelectorAll('.modal-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-tab');
+          document.querySelectorAll('.modal-tab').forEach((b) => {
+            b.classList.remove('border-cyan-400', 'text-white');
+            b.classList.add('border-transparent', 'text-slate-400');
+          });
+          btn.classList.add('border-cyan-400', 'text-white');
+          btn.classList.remove('border-transparent', 'text-slate-400');
+          document.querySelectorAll('.tab-content').forEach((c) => c.classList.add('hidden'));
+          document.getElementById(`tab-${tab}`).classList.remove('hidden');
+        });
+      });
+
+      /* Inicialización en Modo Sobrecarga 94°C */
+      applyThermalMode(true, false);
+      renderPills();
+    })();
+  </script>
+</body>
+</html>
