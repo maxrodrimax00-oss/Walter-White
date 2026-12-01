@@ -923,14 +923,10 @@
             <!-- 3 Puntos clave súper claros -->
             <ul id="detail-points" class="space-y-2.5 text-slate-100 text-sm sm:text-[15px] leading-relaxed"></ul>
 
-            <!-- Caso práctico + Respaldo teórico -->
-            <div class="rounded-xl bg-black/40 border border-white/15 p-3.5 space-y-2">
-              <div id="detail-case-label" class="text-[10.5px] font-display uppercase tracking-widest"></div>
-              <p id="detail-case-text" class="text-slate-200 text-sm leading-relaxed"></p>
-              <div class="pt-1 flex flex-wrap items-center gap-2 text-xs text-slate-300">
-                <span class="px-2 py-0.5 rounded bg-white/10 font-semibold text-white shrink-0">Respaldo teórico</span>
-                <span id="detail-theory"></span>
-              </div>
+            <!-- Respaldo teórico -->
+            <div class="rounded-xl bg-black/35 border border-white/10 px-3.5 py-2.5 flex flex-wrap items-center gap-2 text-xs text-slate-300">
+              <span class="px-2 py-0.5 rounded bg-white/10 font-semibold text-white shrink-0">Respaldo teórico</span>
+              <span id="detail-theory"></span>
             </div>
           </div>
 
@@ -1091,7 +1087,7 @@
               <rect x="86" y="30" width="190" height="130" rx="6" fill="#05070f" stroke="${overload ? '#7f1d1d' : '#1e3a5f'}" stroke-width="1.6"/>
               <rect x="286" y="30" width="48" height="130" rx="6" fill="url(#hexMesh)" stroke="${c2}" stroke-opacity="0.7"/>
               ${heatWaves}
-              <text x="181" y="88" text-anchor="middle" fill="${c1}" font-size="11.5" font-weight="800" font-family="Orbitron, sans-serif">${overload ? 'MOLDE CERRADO' : 'CHASIS MODULAR'}</text>
+              <text x="181" y="88" text-anchor="middle" fill="${c1}" font-size="11.5" font-weight="800" font-family="Orbitron, sans-serif">${overload ? 'MOLDE ESTRECHO' : 'SIN MOLDES'}</text>
               <text x="181" y="108" text-anchor="middle" fill="#cbd5e1" font-size="9.5">${badge}</text>
             </svg>`;
           case 1: // Motherboard
@@ -1105,7 +1101,7 @@
               <rect x="118" y="56" width="62" height="54" rx="4" fill="#1e293b" stroke="${c2}"/>
               <circle cx="92" cy="148" r="10" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
               <rect x="282" y="116" width="80" height="48" rx="4" fill="url(#brushedAlum)" stroke="${c1}"/>
-              <text x="322" y="144" text-anchor="middle" fill="${c2}" font-size="9" font-weight="800" font-family="Orbitron, sans-serif">${overload ? 'CORTO' : 'Z890 OK'}</text>
+              <text x="322" y="144" text-anchor="middle" fill="${c2}" font-size="9" font-weight="800" font-family="Orbitron, sans-serif">${overload ? 'ENREDO' : 'ORDEN OK'}</text>
               ${heatWaves}
             </svg>`;
           case 2: // PSU
@@ -1119,7 +1115,7 @@
               <circle cx="120" cy="94" r="8" fill="${c2}"/>
               <rect x="184" y="54" width="168" height="80" rx="8" fill="#090d16" stroke="${c1}" stroke-opacity="0.6"/>
               <text x="268" y="88" text-anchor="middle" fill="${c2}" font-size="14" font-weight="800" font-family="Orbitron, sans-serif">850W GOLD</text>
-              <text x="268" y="110" text-anchor="middle" fill="#e2e8f0" font-size="9.5">${overload ? 'VOLTAJE SIN LÍMITE' : 'ENERGÍA REGULADA'}</text>
+              <text x="268" y="110" text-anchor="middle" fill="#e2e8f0" font-size="9.5">${overload ? 'ENERGÍA = DINERO' : 'CARGA COMPARTIDA'}</text>
               ${heatWaves}
             </svg>`;
           case 3: // CPU
@@ -1129,7 +1125,7 @@
               <rect x="156" y="36" width="108" height="118" rx="10" fill="url(#nickelIHS)" stroke="#475569" stroke-width="2"/>
               <text x="210" y="84" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="900" font-family="Orbitron, sans-serif">CORE i9</text>
               <text x="210" y="104" text-anchor="middle" fill="${overload ? '#b91c1c' : '#047857'}" font-size="10.5" font-weight="800" font-family="monospace">${badge}</text>
-              <text x="210" y="124" text-anchor="middle" fill="#334155" font-size="8.5" font-weight="700" font-family="Orbitron, sans-serif">${overload ? 'OVERCLOCK 100%' : 'UNDERVOLT OK'}</text>
+              <text x="210" y="124" text-anchor="middle" fill="#334155" font-size="8.5" font-weight="700" font-family="Orbitron, sans-serif">${overload ? 'OVERCLOCK EGO' : 'SIN OVERCLOCK'}</text>
               ${heatWaves}
             </svg>`;
           case 4: // RAM
@@ -1140,7 +1136,7 @@
                 <rect x="${x + 8}" y="168" width="28" height="6" rx="1" fill="#fbbf24"/>
               `).join('')}
               <rect x="128" y="76" width="164" height="32" rx="8" fill="rgba(4,7,16,0.9)" stroke="${c1}"/>
-              <text x="210" y="96" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800" font-family="Orbitron, sans-serif">${overload ? 'RAM 99% SATURADA' : 'RAM LIBERADA · 32%'}</text>
+              <text x="210" y="96" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800" font-family="Orbitron, sans-serif">${overload ? 'PESTAÑAS AL 99%' : 'PESTAÑAS CERRADAS'}</text>
             </svg>`;
           case 5: // GPU + Wi-Fi
             return `<svg viewBox="0 0 420 190" class="w-full h-full max-h-[180px]">
@@ -1151,7 +1147,7 @@
               <rect x="56" y="50" width="184" height="54" rx="6" fill="#0b1120" stroke="${c1}"/>
               <text x="148" y="82" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900" font-family="Orbitron, sans-serif">GDDR7 VRAM</text>
               <rect x="256" y="134" width="138" height="34" rx="6" fill="#0f172a" stroke="${c2}" stroke-width="1.6"/>
-              <text x="325" y="155" text-anchor="middle" fill="${c2}" font-size="10" font-weight="800" font-family="Orbitron, sans-serif">${overload ? 'WI-FI · ODIO' : 'WI-FI · FIREWALL'}</text>
+              <text x="325" y="155" text-anchor="middle" fill="${c2}" font-size="10" font-weight="800" font-family="Orbitron, sans-serif">${overload ? 'MALA CALIDAD' : 'PIEZAS ÓPTIMAS'}</text>
             </svg>`;
           default: // AIO Cooling
             return `<svg viewBox="0 0 420 190" class="w-full h-full max-h-[180px]">
@@ -1199,29 +1195,27 @@
           hwLabel: 'Chasis ATX',
           overload: {
             subtema: 'El molde rígido y las 4 jerarquías',
-            analogy: 'Una caja cerrada de medidas estrictas: solo lo que cumple la regla encaja; lo diferente queda fuera.',
+            analogy: 'Un gabinete estrecho donde nada parece encajar: Walter siente que no cabe en el molde del hombre exitoso o rudo. Al compararse constantemente con su cuñado Hank (el policía fuerte) y con su exsocio millonario Elliott, la idea de ser “menos hombre” alimenta su resentimiento.',
             points: [
               'No existe una sola masculinidad, sino jerarquías: hegemónica, cómplice, subordinada y marginada.',
               'Estas posiciones se definen comparándose frente a otros hombres y frente a lo femenino.',
               'Quien no encaja en el molde es excluido o desvalorizado.'
             ],
-            caseText: 'Al inicio, Walter se siente desplazado y “menos hombre” frente a la actitud dominante de su cuñado Hank y el éxito económico de sus exsocios.',
             theory: 'Connell (2013).',
-            caseCaption: 'Breaking Bad (Piloto): Walter desplazado frente a la masculinidad hegemónica de su entorno.',
-            caseSvg: caseSvgBuilder('BREAKING BAD · PILOTO', 'Walter desplazado frente a Hank y sus exsocios', 'Jerarquías: hegemónica vs. subordinada', true)
+            caseCaption: 'Breaking Bad: Walter atrapado en la comparación con Hank y Elliott, sintiéndose fuera del molde.',
+            caseSvg: caseSvgBuilder('GABINETE · MOLDE RÍGIDO', 'Comparación constante con Hank y Elliott', 'Sentirse “menos hombre” despierta resentimiento', true)
           },
           reconfigured: {
             subtema: 'Arquitectura abierta y plural',
-            analogy: 'Un gabinete modular y ventilado donde distintas configuraciones conviven sin chocar.',
+            analogy: 'Un gabinete adaptable que no impone un solo formato: aceptar que su valor nunca dependió de tener millones ni de ser el más fuerte, reconociendo el sentido de su vida como maestro y padre en lugar de querer demostrar superioridad.',
             points: [
               'Reconocer que hay muchas formas válidas y respetuosas de ser hombre.',
               'Dejar de medir el valor de las personas por dinero, fuerza física u orientación sexual.',
               'Cuestionar los moldes cerrados que generan discriminación.'
             ],
-            caseText: 'Construir espacios en la facultad donde todas las identidades y estilos de expresión se respeten sin burlas ni jerarquías.',
             theory: 'Connell (2013) · Butler (2009).',
-            caseCaption: 'Práctica en la facultad: convivencia plural sin moldes rígidos ni exclusión.',
-            caseSvg: caseSvgBuilder('PRÁCTICA EN LA FACULTAD', 'Espacios abiertos para todas las identidades', 'Respeto sin burlas ni jerarquías', false)
+            caseCaption: 'Solución 38°C: valorar su vida como maestro y padre sin buscar superioridad.',
+            caseSvg: caseSvgBuilder('GABINETE · VALOR PROPIO', 'Su valor no dependía de millones ni fuerza', 'Valorar su vida como maestro y padre', false)
           }
         },
         {
@@ -1231,29 +1225,27 @@
           hwLabel: 'PCB Z890',
           overload: {
             subtema: 'La red que normaliza la violencia',
-            analogy: 'Cuando las pistas de la placa tienen cortocircuito, la falla se propaga a todas las piezas conectadas.',
+            analogy: 'Una placa saturada de cables enredados: se le juntan un cáncer impagable, dos trabajos mal pagados y una presión constante. Al cargar con todo en secreto sin desenredar las conexiones, el sistema colapsa y elige entrar al crimen.',
             points: [
               'La violencia de género no es un hecho aislado ni “un mal día”, sino un sistema conectado.',
               'Opera en 4 niveles (modelo ecológico): individuo, vínculos cercanos, instituciones y cultura.',
               'El entorno económico y cultural legitima la violencia como camino al éxito.'
             ],
-            caseText: 'Las presiones económicas, el sistema de salud y la cultura del crimen organizado se conectan para empujar y justificar la violencia de Walter.',
             theory: 'Heise (en Vives, 2011) · Valencia (2014).',
-            caseCaption: 'Modelo ecológico en Breaking Bad: presión económica, salud y cultura conectadas.',
-            caseSvg: caseSvgBuilder('MODELO ECOLÓGICO EN RED', 'Individuo · Familia · Instituciones · Cultura', 'La violencia se legitima como vía al éxito', true)
+            caseCaption: 'Cables enredados: cáncer impagable, dos empleos precarios y silencio que lo empujan al crimen.',
+            caseSvg: caseSvgBuilder('TARJETA MADRE · CABLES ENREDADOS', 'Cáncer impagable · Dos trabajos · Presión', 'Cargar todo en secreto lo lleva al crimen', true)
           },
           reconfigured: {
             subtema: 'Conexiones sanas y trama comunitaria',
-            analogy: 'Pistas limpias y protegidas que comunican cada pieza de manera segura y sin cortocircuitos.',
+            analogy: 'Desenredar el cableado antes del cortocircuito: hablar con honestidad desde el primer día con su familia para buscar juntos salidas médicas y económicas, sin necesidad de romper la ley.',
             points: [
               'Si el problema está en red, la solución también es colectiva, no solo individual.',
               'Reconstruir vínculos de confianza y apoyo mutuo corta la normalización de la violencia.',
               'Cuidar las reglas de convivencia en nuestros grupos cercanos transforma el sistema.'
             ],
-            caseText: 'Fomentar equipos de desarrollo en ingeniería basados en el respeto y la escucha, rechazando ambientes tóxicos o de competencia agresiva.',
             theory: 'Segato (Contrapedagogías).',
-            caseCaption: 'Equipos de ingeniería: colaboración sana que corta ambientes tóxicos.',
-            caseSvg: caseSvgBuilder('TRAMA COMUNITARIA EN TI', 'Equipos de desarrollo con escucha y respeto', 'Soluciones colectivas frente a lo tóxico', false)
+            caseCaption: 'Solución 38°C: desenredar el problema con honestidad familiar y soluciones legales.',
+            caseSvg: caseSvgBuilder('TARJETA MADRE · DESENREDAR', 'Hablar con honestidad desde el primer día', 'Buscar salidas médicas y económicas en familia', false)
           }
         },
         {
@@ -1263,29 +1255,27 @@
           hwLabel: '850W Gold',
           overload: {
             subtema: 'Dividendo patriarcal y mandato de proveer',
-            analogy: 'Una fuente sin regulador de voltaje: envía energía sin límite hasta quemar los circuitos.',
+            analogy: 'Aquí la energía eléctrica equivale al dinero: Walter se obsesiona con abastecer todo por sí solo como único proveedor. Usa a su familia como excusa para cocinar droga, pero esa presión desmedida termina convirtiéndose en pura ambición.',
             points: [
               'El dividendo patriarcal es la ventaja colectiva que reciben los hombres en este sistema.',
               'El mandato del “hombre proveedor” exige cargar con todo el control económico sin pedir ayuda.',
               'Muchas veces “proveer” se usa como excusa para justificar autoridad y abuso.'
             ],
-            caseText: 'Walter dice “lo hago por mi familia”, pero pronto el dinero deja de ser necesidad y se vuelve combustible para su ego y necesidad de mando.',
             theory: 'Connell (2013).',
-            caseCaption: 'De “proveer” al ego: el dinero como combustible del control y el dividendo patriarcal.',
-            caseSvg: caseSvgBuilder('MANDATO DEL PROVEEDOR', '“Lo hago por mi familia” → Ego y mando', 'Dividendo patriarcal sin regulación', true)
+            caseCaption: 'Energía = dinero: usar a la familia como excusa hasta transformar la presión en ambición.',
+            caseSvg: caseSvgBuilder('PSU · ENERGÍA = DINERO', 'Obsesión por ser el único proveedor', 'La excusa familiar se vuelve pura ambición', true)
           },
           reconfigured: {
             subtema: 'Energía regulada y corresponsabilidad',
-            analogy: 'Fuente certificada con regulación inteligente: entrega la energía justa sin sobrecargar ningún componente.',
+            analogy: 'Repartir el suministro sin sobrecargar una sola línea: soltar el papel de héroe solitario, compartir los gastos con Skyler —que estaba dispuesta a trabajar— y aceptar desde el inicio el empleo bien pagado con seguro médico que le ofrecieron.',
             points: [
               'Reconocer y nombrar el dividendo patriarcal para renunciar a usarlo sobre otras personas.',
               'Compartir tanto el sustento económico como las tareas de cuidado de forma justa.',
               'Entender que pedir o aceptar apoyo no quita valor ni dignidad.'
             ],
-            caseText: 'Repartir equitativamente las tareas técnicas y de organización en los proyectos escolares y en el hogar, sin acaparar el control ni evadir cuidados.',
             theory: 'Connell (2013).',
-            caseCaption: 'Corresponsabilidad: repartir tareas técnicas, organización y cuidados de forma justa.',
-            caseSvg: caseSvgBuilder('CORRESPONSABILIDAD JUSTA', 'Repartir tareas técnicas y de cuidado', 'Pedir apoyo no quita dignidad', false)
+            caseCaption: 'Solución 38°C: compartir gastos con Skyler y aceptar el empleo con seguro médico.',
+            caseSvg: caseSvgBuilder('PSU · CARGA COMPARTIDA', 'Dejar el rol de héroe solitario con Skyler', 'Aceptar el empleo bien pagado y el seguro', false)
           }
         },
         {
@@ -1295,29 +1285,27 @@
           hwLabel: 'Core i9 LGA',
           overload: {
             subtema: 'Masculinidad hegemónica y violencia expresiva',
-            analogy: 'Overclocking extremo al 100%: el cerebro fuerza todos sus núcleos para mandar sobre todo, disparando el calor a 94°C.',
+            analogy: 'Un overclock excesivo que fuerza la mente más de lo necesario: bajo el personaje de Heisenberg, su ego toma el mando. Aunque ya juntó dinero de sobra para su tratamiento, no se detiene porque disfruta dar órdenes y que le tengan miedo.',
             points: [
               'La masculinidad hegemónica exige mostrar control, fuerza y nunca aceptar debilidad.',
               'La violencia expresiva no solo busca un objetivo práctico, sino demostrar poder frente a otros hombres.',
               'Al reprimir otras emociones, la ira queda como la única emoción permitida.'
             ],
-            caseText: 'Al asumir a Heisenberg (“Say my name”), Walter usa la intimidación y la violencia para afirmar que él está en la cima de la jerarquía.',
             theory: 'Connell (2013).',
-            caseCaption: 'Heisenberg (“Say my name”): intimidación y violencia expresiva para afirmar jerarquía.',
-            caseSvg: caseSvgBuilder('HEISENBERG · “SAY MY NAME”', 'Violencia expresiva para exigir obediencia', 'La ira como única emoción permitida', true)
+            caseCaption: 'Overclock del ego: ya tiene el dinero necesario, pero sigue por el placer de imponer miedo.',
+            caseSvg: caseSvgBuilder('CPU · OVERCLOCK DEL EGO', 'Heisenberg toma el mando más allá de lo necesario', 'No frena: disfruta dar órdenes e imponer miedo', true)
           },
           reconfigured: {
             subtema: 'Gestión ética del poder y cambio histórico',
-            analogy: 'Undervolting y balanceo de cargas: trabaja con la misma capacidad a 38°C, cooperando sin quemar nada.',
+            analogy: 'Quitarle el overclock al ego para volver a una temperatura segura: admitir que en realidad tenía miedo de morir y detenerse a tiempo, antes de recurrir a la violencia como forma de ganarse el respeto.',
             points: [
               'Las masculinidades son construcciones históricas: se aprenden y, por tanto, pueden cambiar.',
               'Desobedecer el mandato significa liderar o colaborar sin imponer ni humillar.',
               'Permitirse sentir y expresar tristeza, miedo o duda sin convertirlo todo en enojo.'
             ],
-            caseText: 'Al trabajar en equipo o debatir una solución de código, escuchar todas las ideas por igual en vez de buscar ganar la discusión a la fuerza.',
             theory: 'Connell (2013).',
-            caseCaption: 'Liderazgo horizontal: escuchar todas las ideas en un equipo de código sin imponer.',
-            caseSvg: caseSvgBuilder('GESTIÓN ÉTICA DEL PODER', 'Debatir código escuchando por igual', 'Colaborar sin imponer ni humillar', false)
+            caseCaption: 'Solución 38°C: admitir el miedo a morir y frenar antes de usar la violencia por respeto.',
+            caseSvg: caseSvgBuilder('CPU · QUITAR EL OVERCLOCK', 'Admitir su miedo real a morir', 'Detenerse antes de usar violencia por respeto', false)
           }
         },
         {
@@ -1327,29 +1315,27 @@
           hwLabel: '4× DDR5 RGB',
           overload: {
             subtema: 'Ciclo de vigilancia: temor, vergüenza y silencio',
-            analogy: 'Procesos basura en segundo plano saturando el 99% de la memoria y bloqueando respuestas sanas.',
+            analogy: 'Demasiadas pestañas abiertas en segundo plano saturando su mente: vive cargado de vergüenza y miedo a verse débil, oculta su enfermedad y manipula a su compañero Jesse con tal de nunca mostrarse vulnerable.',
             points: [
               'La masculinidad nunca se da por ganada: siempre se vigila bajo la mirada de otros hombres.',
               'La homofobia reguladora es el miedo a parecer débil, afeminado o “poco hombre”.',
               'La vergüenza produce silencio cómplice: callar ante el sexismo para no quedar fuera del grupo.'
             ],
-            caseText: 'Por orgullo y miedo a verse vulnerable frente a otros hombres, Walter rechaza ayuda legítima y oculta sus miedos detrás de una fachada fría.',
             theory: 'Kimmel (1997).',
-            caseCaption: 'Orgullo y fachada fría: rechazar ayuda legítima por miedo a mostrarse vulnerable.',
-            caseSvg: caseSvgBuilder('VIGILANCIA HOMOSOCIAL', 'Temor → Vergüenza → Silencio cómplice', 'Miedo a parecer débil ante otros hombres', true)
+            caseCaption: 'Pestañas en segundo plano: ocultar el cáncer y manipular a Jesse por miedo a verse débil.',
+            caseSvg: caseSvgBuilder('RAM · PESTAÑAS SATURADAS', 'Vergüenza y miedo constante a verse débil', 'Oculta su enfermedad y manipula a Jesse', true)
           },
           reconfigured: {
             subtema: 'Liberar memoria y romper la cofradía',
-            analogy: 'Cierre de procesos parásitos: la RAM se libera y el sistema responde con claridad y rapidez.',
+            analogy: 'Cerrar esas pestañas abiertas hablando con la verdad: contarle de inmediato a su familia sobre el cáncer, expresar abiertamente que tenía miedo y permitir que lo apoyaran.',
             points: [
               'Romper la cofradía implica dejar de encubrir conductas machistas por lealtad de grupo.',
               'Hablar cuando alguien hace un comentario sexista u homofóbico frena el ciclo del miedo.',
               'Reconocer la vulnerabilidad propia quita el peso de fingir invencibilidad todo el tiempo.'
             ],
-            caseText: 'No reírse ni guardar silencio en chats, laboratorios o reuniones cuando ocurren burlas discriminatorias hacia compañerxs o disidencias.',
             theory: 'Kimmel (1997).',
-            caseCaption: 'Romper el silencio en chats y laboratorios frente a burlas discriminatorias.',
-            caseSvg: caseSvgBuilder('ROMPER LA COFRADÍA', 'No callar ante comentarios discriminatorios', 'En chats, laboratorios y reuniones', false)
+            caseCaption: 'Solución 38°C: contar la verdad a su familia, expresar su miedo y dejarse apoyar.',
+            caseSvg: caseSvgBuilder('RAM · CERRAR PESTAÑAS', 'Hablar con la verdad sobre su cáncer', 'Expresar su miedo y dejarse apoyar en familia', false)
           }
         },
         {
@@ -1359,29 +1345,27 @@
           hwLabel: 'GDDR7 + Wi-Fi 7',
           overload: {
             subtema: 'Tríada de la violencia y “Machosfera” digital',
-            analogy: 'Renderiza fallos visibles en pantalla y la antena Wi-Fi propaga contenido malicioso hacia la red.',
+            analogy: 'Una tarjeta gráfica y un Wi-Fi de mala calidad, igual que las acciones de Walter cuando actúa como Heisenberg. Al entrar en marcha, todo lo que proyectan en pantalla se ve distorsionado y terrible: destruye su vida, lastima a su esposa y familia, y arruina a su compañero Jesse.',
             points: [
               'Poder y dolor conviven en la tríada de la violencia: contra mujeres, contra otros hombres y contra uno mismo.',
               'En internet, las tecnologías de género digitales (la machosfera, foros redpill y divisiones “alfa/beta”) explotan la soledad juvenil.',
               'El discurso de odio en línea escala hacia violencias reales contra mujeres y personas LGBTI+.'
             ],
-            caseText: 'Walter ejerce control psicológico sobre Skyler, entra en guerras letales con otros hombres y acaba aislado y autodestruido.',
             theory: 'Kaufman (1997) · De Lauretis (en Valencia, 2014).',
-            caseCaption: 'Tríada en Breaking Bad y su eco actual en foros de odio y la “machosfera”.',
-            caseSvg: caseSvgBuilder('TRÍADA Y MACHOSFERA', 'Mujeres (Skyler) · Otros hombres · Uno mismo', 'Discursos de odio escalan de la red a lo real', true)
+            caseCaption: 'Piezas de mala calidad: sus actos como Heisenberg dañan su vida, su familia y a Jesse.',
+            caseSvg: caseSvgBuilder('GPU Y WI-FI · MALA CALIDAD', 'Acciones de Heisenberg arruinan la pantalla', 'Destruye su vida, a su familia y a Jesse', true)
           },
           reconfigured: {
             subtema: 'Tecnología crítica y vínculos sin violencia',
-            analogy: 'Salida gráfica limpia y conexión protegida con firewall contra discursos de odio.',
+            analogy: 'Sustituir esas piezas defectuosas por componentes confiables: dejar atrás el papel de Heisenberg, frenar el daño que estaba provocando y retirarse a tiempo para que la pantalla de su vida y la de su familia volviera a verse bien.',
             points: [
               'Desactivar la tríada exige frenar la agresión hacia los demás y cuidar la propia salud física y mental.',
               'Cuestionar contenidos digitales que venden odio o competencia tóxica entre varones.',
               'La tecnología no es neutral: quienes la construimos decidimos qué valores reproduce.'
             ],
-            caseText: 'Desde la Ingeniería en Computación, promover comunidades gamer y espacios digitales seguros, y diseñar algoritmos libres de sesgos de género.',
             theory: 'Kaufman (1997) · Butler (2009).',
-            caseCaption: 'Ingeniería ética: comunidades gamer seguras y algoritmos libres de sesgos.',
-            caseSvg: caseSvgBuilder('TECNOLOGÍA CRÍTICA (TI)', 'Comunidades gamer y digitales seguras', 'Algoritmos libres de sesgos de género', false)
+            caseCaption: 'Solución 38°C: dejar de actuar como Heisenberg y retirarse a tiempo para sanar su entorno.',
+            caseSvg: caseSvgBuilder('GPU Y WI-FI · PIEZAS ÓPTIMAS', 'Dejar a Heisenberg y frenar el daño', 'Retirarse a tiempo por su vida y su familia', false)
           }
         },
         {
@@ -1391,29 +1375,27 @@
           hwLabel: 'AIO 360mm',
           overload: {
             subtema: 'Colapso térmico: pedagogía de la crueldad',
-            analogy: 'Bomba detenida y radiador obstruido: el calor acumulado no se disipa y destruye el equipo.',
+            analogy: 'El aire atrapado dentro del sistema líquido representa su ego, impidiendo que enfríe. Al inicio, sus examigos millonarios Elliott y Gretchen se ofrecen a pagarle todo el tratamiento sin pedir nada a cambio, pero él lo rechaza por puro orgullo al ver la ayuda como una humillación.',
             points: [
               'La pedagogía de la crueldad enseña a ver a las personas como objetos y a insensibilizarse ante el dolor.',
               'La distancia afectiva impide crear vínculos cercanos y pedir ayuda a tiempo.',
               'El mandato masculino termina atrapando y dañando también a quien intenta cumplirlo.'
             ],
-            caseText: 'Sin ningún límite ni cuidado, el sistema de Walter colapsa por completo: destruye su hogar, sus relaciones y su propia vida.',
             theory: 'Segato · Kaufman (1997).',
-            caseCaption: 'Colapso total: sin límites ni cuidado, el mandato destruye también a quien lo ejerce.',
-            caseSvg: caseSvgBuilder('PEDAGOGÍA DE LA CRUELDAD', 'Distancia afectiva e insensibilización', 'Colapso del hogar, vínculos y vida propia', true)
+            caseCaption: 'Aire atrapado (ego): rechazar la ayuda de Elliott y Gretchen por sentirla como humillación.',
+            caseSvg: caseSvgBuilder('AIO · AIRE ATRAPADO (EGO)', 'Rechaza la ayuda de Elliott y Gretchen', 'El orgullo lo lleva a ver el apoyo como humillación', true)
           },
           reconfigured: {
             subtema: 'Contrapedagogías del cuidado (Mantenimiento diario)',
-            analogy: 'Refrigeración líquida activa y mantenimiento constante: mantiene todo el hardware estable a 38°C.',
+            analogy: 'Purgar ese aire atrapado y dejar ir el ego: tragarse el orgullo, decir que sí al apoyo de sus amigos o acudir a terapia desde el principio. De haber elegido eso, su imperio de drogas jamás habría existido.',
             points: [
               'Las contrapedagogías recuperan la empatía, el cuidado de lo vivo y el afecto cotidiano.',
               'Ser antipatriarcal no es una etiqueta que se declara una vez, sino una práctica que se revisa diario.',
               'Cuidar y dejarse cuidar fortalece a toda la comunidad.'
             ],
-            caseText: 'Construir amistades donde se pueda hablar con honestidad, asumir corresponsabilidad afectiva y mantenerse en aprendizaje continuo.',
             theory: 'Segato · Connell (2013).',
-            caseCaption: 'Mantenimiento continuo: empatía, honestidad y corresponsabilidad afectiva.',
-            caseSvg: caseSvgBuilder('CONTRAPEDAGOGÍAS DEL CUIDADO', 'Empatía, afecto y aprendizaje continuo', 'Práctica diaria, no una etiqueta fija', false)
+            caseCaption: 'Solución 38°C: aceptar la ayuda o ir a terapia desde el inicio habría evitado todo el imperio.',
+            caseSvg: caseSvgBuilder('AIO · LIBERAR EL AIRE', 'Aceptar ayuda de amigos o ir a terapia', 'Su imperio de drogas jamás habría existido', false)
           }
         }
       ];
@@ -1453,8 +1435,6 @@
       const detailTitle = document.getElementById('detail-title');
       const detailAnalogy = document.getElementById('detail-analogy');
       const detailPoints = document.getElementById('detail-points');
-      const detailCaseLabel = document.getElementById('detail-case-label');
-      const detailCaseText = document.getElementById('detail-case-text');
       const detailTheory = document.getElementById('detail-theory');
 
       const hwCardHeader = document.getElementById('hw-card-header');
@@ -1570,28 +1550,23 @@
           detailStatusBadge.className = 'font-display text-[11px] sm:text-xs font-extrabold tracking-widest uppercase text-rose-400';
           detailTempPercent.textContent = '94°C · ESTRÉS CRÍTICO';
           detailTempBar.style.width = '94%';
-          detailCaseLabel.textContent = 'Caso práctico — Breaking Bad (Walter White)';
-          detailCaseLabel.className = 'text-[10.5px] font-display uppercase tracking-widest text-amber-400';
           hwCardHeader.textContent = 'Hardware Close-Up · Estado Sobrecalentado';
           hwCardHeader.className = 'text-[11px] font-display uppercase tracking-widest text-rose-400';
-          caseCardHeader.textContent = 'Ilustración del Caso · Fallo Patriarcal';
+          caseCardHeader.textContent = 'Ilustración del Caso · Problema (94°C)';
           caseCardHeader.className = 'text-[11px] font-display uppercase tracking-widest text-amber-400';
         } else {
           detailStatusBadge.textContent = '✓ ESTADO ÓPTIMO: 38°C // SISTEMA RECONFIGURADO';
           detailStatusBadge.className = 'font-display text-[11px] sm:text-xs font-extrabold tracking-widest uppercase text-emerald-300';
           detailTempPercent.textContent = '38°C · ESTABLE';
           detailTempBar.style.width = '38%';
-          detailCaseLabel.textContent = 'Práctica cotidiana — Universidad / Ingeniería en Computación';
-          detailCaseLabel.className = 'text-[10.5px] font-display uppercase tracking-widest text-cyan-300';
           hwCardHeader.textContent = 'Hardware Close-Up · Estado Reconfigurado';
           hwCardHeader.className = 'text-[11px] font-display uppercase tracking-widest text-cyan-300';
-          caseCardHeader.textContent = 'Ilustración del Parche · Práctica Antipatriarcal';
+          caseCardHeader.textContent = 'Ilustración de la Solución · Reconfigurado (38°C)';
           caseCardHeader.className = 'text-[11px] font-display uppercase tracking-widest text-emerald-300';
         }
 
         detailTitle.textContent = data.subtema;
         detailAnalogy.textContent = data.analogy;
-        detailCaseText.textContent = data.caseText;
         detailTheory.textContent = data.theory;
         caseCaption.textContent = data.caseCaption;
 
